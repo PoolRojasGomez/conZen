@@ -1,0 +1,1561 @@
+[
+  {
+    "id": "nodejs-001",
+    "question": "¿Qué módulo de Node.js se usa para crear un servidor HTTP básico?",
+    "options": ["fs", "http", "path", "os"],
+    "correctIndex": 1,
+    "explanation": "El módulo 'http' provee createServer() para servidores HTTP nativos."
+  },
+  {
+    "id": "nodejs-002",
+    "question": "¿Qué mecanismo permite a Node.js ejecutar operaciones de E/S no bloqueantes en un solo hilo principal?",
+    "options": ["Thread Pool nativo de JS", "Event Loop (libuv)", "Web Workers automáticos", "Garbage Collector"],
+    "correctIndex": 1,
+    "explanation": "El Event Loop gestionado por libuv delega operaciones de E/S al sistema operativo o a su pool de hilos y ejecuta los callbacks al completarse."
+  },
+  {
+    "id": "nodejs-003",
+    "question": "¿Cuál es la diferencia principal entre process.nextTick() y setImmediate()?",
+    "options": ["setImmediate se ejecuta antes que nextTick", "nextTick se ejecuta antes de continuar a la siguiente fase del Event Loop", "Ambos son idénticos en orden de ejecución", "nextTick solo funciona en Worker Threads"],
+    "correctIndex": 1,
+    "explanation": "Los callbacks de process.nextTick() se vacían inmediatamente después de la operación actual, antes de que el Event Loop avance a la siguiente fase."
+  },
+  {
+    "id": "nodejs-004",
+    "question": "¿Qué tipo de Stream de Node.js permite tanto leer como escribir datos de forma independiente (dúplex)?",
+    "options": ["Readable", "Writable", "Duplex", "PassThrough"],
+    "correctIndex": 2,
+    "explanation": "Un stream Duplex implementa tanto la interfaz Readable como Writable, como ocurre en un socket TCP."
+  },
+  {
+    "id": "nodejs-005",
+    "question": "¿Para qué sirve el método stream.pipeline() frente a usar .pipe() encadenados?",
+    "options": ["Comprime los datos automáticamente", "Gestiona el cierre de streams y propaga errores centralizadamente", "Convierte streams a Promesas sin lectura", "Ejecuta el stream en otro proceso"],
+    "correctIndex": 1,
+    "explanation": "stream.pipeline() reenvía errores y destruye correctamente todos los streams de la cadena si alguno falla, evitando fugas de memoria."
+  },
+  {
+    "id": "nodejs-006",
+    "question": "¿Qué clase se utiliza en Node.js para manejar datos binarios crudos fuera del heap de V8?",
+    "options": ["Blob", "Buffer", "ArrayBufferView", "DataView"],
+    "correctIndex": 1,
+    "explanation": "Buffer representa una secuencia de bytes de tamaño fijo asignada fuera del heap de V8."
+  },
+  {
+    "id": "nodejs-007",
+    "question": "¿Qué herramienta nativa de Node.js permite ejecutar código JavaScript intensivo en CPU en paralelo sin bloquear el hilo principal?",
+    "options": ["EventEmitter", "worker_threads", "cluster.fork()", "AsyncLocalStorage"],
+    "correctIndex": 1,
+    "explanation": "El módulo worker_threads crea hilos aislados con su propia instancia de V8 y Event Loop, ideal para tareas CPU-bound."
+  },
+  {
+    "id": "nodejs-008",
+    "question": "¿Qué problema resuelve el fenómeno llamado 'Backpressure' en los Streams de Node.js?",
+    "options": ["Pérdida de conexión DNS", "Acumulación excesiva en memoria cuando el productor es más rápido que el consumidor", "Bloqueo del puerto TCP", "Corrupción de archivos JSON"],
+    "correctIndex": 1,
+    "explanation": "El backpressure pausa temporalmente la lectura cuando el buffer interno de escritura alcanza su highWaterMark."
+  },
+  {
+    "id": "nodejs-009",
+    "question": "¿Qué clase permite propagar contexto (como un traceId o usuario) a través de llamadas asíncronas sin pasarlo por parámetros?",
+    "options": ["EventEmitter", "AsyncLocalStorage", "WeakMap", "ContextManager"],
+    "correctIndex": 1,
+    "explanation": "AsyncLocalStorage del módulo async_hooks mantiene un almacén aislado por cada flujo de ejecución asíncrono."
+  },
+  {
+    "id": "nodejs-010",
+    "question": "¿Cuál es la función del archivo package-lock.json?",
+    "options": ["Bloquear el acceso de escritura al repositorio", "Fijar el árbol exacto de dependencias y versiones instaladas", "Configurar variables de entorno", "Definir scripts de compilación TypeScript"],
+    "correctIndex": 1,
+    "explanation": "package-lock.json garantiza instalaciones deterministas fijando versiones exactas e integridad de cada paquete y subdependencia."
+  },
+  {
+    "id": "nodejs-011",
+    "question": "¿Qué evento de proceso en Node.js se dispara cuando una Promesa es rechazada y no tiene un bloque .catch()?",
+    "options": ["uncaughtException", "unhandledRejection", "exit", "warning"],
+    "correctIndex": 1,
+    "explanation": "unhandledRejection se emite cuando una Promise rechazada no es capturada dentro de un turno del Event Loop."
+  },
+  {
+    "id": "nodejs-012",
+    "question": "¿Qué módulo nativo de Node.js permite crear procesos hijos independientes para ejecutar comandos del sistema operativo?",
+    "options": ["os", "child_process", "process", "vm"],
+    "correctIndex": 1,
+    "explanation": "child_process provee spawn, exec, execFile y fork para lanzar subprocesos del sistema."
+  },
+  {
+    "id": "nodejs-013",
+    "question": "¿Cuál es la diferencia clave entre child_process.spawn() y child_process.exec()?",
+    "options": ["exec usa streams y spawn usa buffers", "spawn devuelve un flujo (stream) continuo y exec almacena toda la salida en un buffer", "spawn solo funciona en Linux", "exec no admite argumentos"],
+    "correctIndex": 1,
+    "explanation": "spawn transmite salida mediante streams (ideal para grandes volúmenes), mientras exec guarda todo en memoria hasta finalizar."
+  },
+  {
+    "id": "nodejs-014",
+    "question": "¿Qué método de Promise espera a que todas las promesas terminen, sin importar si alguna fue rechazada?",
+    "options": ["Promise.all()", "Promise.race()", "Promise.allSettled()", "Promise.any()"],
+    "correctIndex": 2,
+    "explanation": "Promise.allSettled() devuelve un arreglo con el estado ('fulfilled' o 'rejected') y valor/razón de cada promesa."
+  },
+  {
+    "id": "nodejs-015",
+    "question": "¿Qué método de Promise se resuelve tan pronto como la primera promesa del iterable se cumpla con éxito?",
+    "options": ["Promise.race()", "Promise.any()", "Promise.all()", "Promise.resolve()"],
+    "correctIndex": 1,
+    "explanation": "Promise.any() ignora rechazos iniciales y se resuelve con la primera promesa exitosa; solo rechaza si todas fallan."
+  },
+  {
+    "id": "nodejs-016",
+    "question": "¿En qué fase del Event Loop de Node.js se ejecutan los callbacks de setTimeout() y setInterval()?",
+    "options": ["Poll", "Timers", "Check", "Close callbacks"],
+    "correctIndex": 1,
+    "explanation": "La fase Timers ejecuta los callbacks programados por setTimeout() y setInterval() cuyo umbral de tiempo haya expirado."
+  },
+  {
+    "id": "nodejs-017",
+    "question": "¿Qué módulo nativo de Node.js proporciona utilidades criptográficas como hashing SHA-256 y cifrado AES?",
+    "options": ["tls", "crypto", "security", "zlib"],
+    "correctIndex": 1,
+    "explanation": "El módulo 'crypto' envuelve OpenSSL para operaciones de hash, HMAC, cifrado simétrico/asimétrico y generación de UUIDs."
+  },
+  {
+    "id": "nodejs-018",
+    "question": "¿Qué método del módulo 'path' resuelve una secuencia de segmentos en una ruta absoluta normalizada?",
+    "options": ["path.join()", "path.resolve()", "path.parse()", "path.relative()"],
+    "correctIndex": 1,
+    "explanation": "path.resolve() procesa rutas de derecha a izquierda hasta construir una ruta absoluta."
+  },
+  {
+    "id": "nodejs-019",
+    "question": "¿Cuál es la diferencia entre CommonJS (require) y ES Modules (import) respecto a la carga de módulos?",
+    "options": ["CommonJS es asíncrono y ESM síncrono", "CommonJS carga dinámicamente en tiempo de ejecución y ESM resuelve importaciones estáticamente", "ESM no soporta top-level await", "CommonJS solo funciona en navegadores"],
+    "correctIndex": 1,
+    "explanation": "ES Modules analiza import/export estáticamente antes de ejecutar, permitiendo tree-shaking y top-level await."
+  },
+  {
+    "id": "nodejs-020",
+    "question": "¿Qué hace el módulo 'cluster' en Node.js?",
+    "options": ["Conecta múltiples bases de datos Redis", "Crea procesos hijos que comparten el mismo puerto de servidor para aprovechar múltiples núcleos CPU", "Sincroniza archivos entre servidores", "Compila código C++ en tiempo real"],
+    "correctIndex": 1,
+    "explanation": "El módulo cluster levanta varios procesos worker de Node.js compartiendo un puerto TCP mediante balanceo del proceso maestro."
+  },
+  {
+    "id": "nodejs-021",
+    "question": "¿Qué propiedad del objeto EventEmitter establece el límite máximo de listeners antes de emitir una advertencia de fuga de memoria?",
+    "options": ["setMaxListeners()", "maxEvents()", "limitListeners()", "setThreshold()"],
+    "correctIndex": 0,
+    "explanation": "emitter.setMaxListeners(n) ajusta el umbral por defecto (10) para evitar falsas alertas de memory leak."
+  },
+  {
+    "id": "nodejs-022",
+    "question": "¿Qué método de fs/promises permite leer el contenido de un directorio de forma asíncrona?",
+    "options": ["fs.readFile()", "fs.readdir()", "fs.stat()", "fs.opendirSync()"],
+    "correctIndex": 1,
+    "explanation": "fs.promises.readdir() devuelve una promesa con los nombres de archivos y subcarpetas del directorio."
+  },
+  {
+    "id": "nodejs-023",
+    "question": "¿Para qué se utiliza AbortController en Node.js?",
+    "options": ["Reiniciar el servidor HTTP", "Cancelar peticiones fetch, streams o tareas asíncronas en curso", "Detener el Garbage Collector", "Cerrar conexiones SQL automáticamente"],
+    "correctIndex": 1,
+    "explanation": "AbortController genera un AbortSignal que permite abortar operaciones asíncronas como fetch, timers o streams."
+  },
+  {
+    "id": "nodejs-024",
+    "question": "¿Qué flag de línea de comandos de Node.js permite cargar variables de entorno desde un archivo sin instalar dotenv?",
+    "options": ["--config-env", "--env-file", "--load-env", "--dotenv"],
+    "correctIndex": 1,
+    "explanation": "Desde Node.js 20.6+, --env-file=.env carga variables de entorno nativamente antes de iniciar la aplicación."
+  },
+  {
+    "id": "nodejs-025",
+    "question": "¿Cuál es la función del método Buffer.alloc(10) frente a Buffer.allocUnsafe(10)?",
+    "options": ["allocUnsafe es más lento pero más seguro", "alloc inicializa los bytes en cero evitando exponer datos residuales de memoria", "allocUnsafe comprime los datos", "Ambos rellenan con ceros"],
+    "correctIndex": 1,
+    "explanation": "Buffer.alloc() limpia la memoria asignada con ceros; allocUnsafe() no la limpia por rendimiento pero puede contener datos previos."
+  },
+  {
+    "id": "nodejs-026",
+    "question": "¿Qué módulo nativo de Node.js proporciona compresión y descompresión Gzip y Brotli?",
+    "options": ["compress", "zlib", "tar", "stream"],
+    "correctIndex": 1,
+    "explanation": "El módulo 'zlib' implementa algoritmos deflate, gzip y brotli mediante streams."
+  },
+  {
+    "id": "nodejs-027",
+    "question": "¿Qué indica la señal SIGTERM recibida por un proceso Node.js en Kubernetes o Docker?",
+    "options": ["Error de segmentación de memoria", "Solicitud de terminación ordenada (graceful shutdown)", "Pausa del proceso", "Recarga de configuración"],
+    "correctIndex": 1,
+    "explanation": "SIGTERM solicita al proceso cerrar conexiones activas y liberar recursos antes de finalizar."
+  },
+  {
+    "id": "nodejs-028",
+    "question": "¿Qué hace el método Object.freeze() en JavaScript/Node.js?",
+    "options": ["Convierte el objeto a JSON", "Impide agregar, eliminar o modificar propiedades directas del objeto", "Clona el objeto profundamente", "Libera el objeto de memoria"],
+    "correctIndex": 1,
+    "explanation": "Object.freeze() vuelve inmutable el primer nivel de propiedades de un objeto."
+  },
+  {
+    "id": "nodejs-029",
+    "question": "¿Cuál es el tamaño por defecto del Thread Pool de libuv en Node.js?",
+    "options": ["2 hilos", "4 hilos", "8 hilos", "16 hilos"],
+    "correctIndex": 1,
+    "explanation": "libuv inicializa 4 hilos por defecto (configurable mediante UV_THREADPOOL_SIZE) para DNS, fs y ciertas operaciones crypto."
+  },
+  {
+    "id": "nodejs-030",
+    "question": "¿Qué estructura de datos en JavaScript permite asociar metadatos a objetos sin impedir que el Garbage Collector los recolecte?",
+    "options": ["Map", "WeakMap", "Set", "Proxy"],
+    "correctIndex": 1,
+    "explanation": "WeakMap mantiene referencias débiles a sus claves de objeto, evitando fugas de memoria cuando el objeto ya no se usa."
+  },
+  {
+    "id": "nestjs-001",
+    "question": "En NestJS, ¿qué decorador marca una clase como controlador?",
+    "options": ["@Module()", "@Injectable()", "@Controller()", "@Get()"],
+    "correctIndex": 2,
+    "explanation": "@Controller() define la clase que maneja rutas HTTP y recibe peticiones entrantes."
+  },
+  {
+    "id": "nestjs-002",
+    "question": "¿Cuál es el orden exacto de ejecución del ciclo de vida de una petición entrante en NestJS?",
+    "options": [
+      "Guards -> Middleware -> Pipes -> Interceptors -> Controller",
+      "Middleware -> Guards -> Interceptors (antes) -> Pipes -> Controller",
+      "Middleware -> Pipes -> Guards -> Interceptors -> Controller",
+      "Interceptors -> Guards -> Middleware -> Pipes -> Controller"
+    ],
+    "correctIndex": 1,
+    "explanation": "La petición pasa primero por Middleware, luego Guards, Interceptors (pre-handler), Pipes de transformación/validación y finalmente el Controller."
+  },
+  {
+    "id": "nestjs-003",
+    "question": "¿Qué bloque de construcción de NestJS es el más adecuado para validar y transformar los datos de entrada (DTOs)?",
+    "options": ["Guard", "Interceptor", "Pipe", "Exception Filter"],
+    "correctIndex": 2,
+    "explanation": "Los Pipes (como ValidationPipe) transforman datos de entrada y lanzan excepciones si no cumplen las reglas de validación."
+  },
+  {
+    "id": "nestjs-004",
+    "question": "¿Cuál es la responsabilidad principal de un Guard en NestJS?",
+    "options": ["Formatear la respuesta JSON", "Determinar si una petición tiene permisos/autorización para continuar", "Capturar errores no controlados", "Inyectar dependencias globales"],
+    "correctIndex": 1,
+    "explanation": "Un Guard implementa CanActivate y retorna true o false según reglas de autenticación, roles o permisos."
+  },
+  {
+    "id": "nestjs-005",
+    "question": "¿Qué característica única tienen los Interceptors frente a los Guards y Pipes?",
+    "options": ["Se ejecutan antes del Middleware", "Pueden envolver tanto la petición entrante como el flujo de respuesta saliente usando RxJS", "Solo funcionan en GraphQL", "Reemplazan a los controladores"],
+    "correctIndex": 1,
+    "explanation": "Los Interceptors implementan NestInterceptor con ExecutionContext y CallHandler (Observable), permitiendo lógica antes y después del controlador."
+  },
+  {
+    "id": "nestjs-006",
+    "question": "¿Qué decorador se usa en NestJS para inyectar un proveedor registrado mediante un token personalizado (string o Symbol)?",
+    "options": ["@Optional()", "@Inject()", "@Injectable()", "@Provide()"],
+    "correctIndex": 1,
+    "explanation": "@Inject('TOKEN_NAME') permite al contenedor IoC resolver dependencias no basadas en clases concretas, como interfaces o configuraciones."
+  },
+  {
+    "id": "nestjs-007",
+    "question": "¿Cuál es el alcance (Scope) por defecto de un provider en NestJS?",
+    "options": ["Scope.REQUEST", "Scope.DEFAULT (Singleton)", "Scope.TRANSIENT", "Scope.MODULE"],
+    "correctIndex": 1,
+    "explanation": "Por defecto, NestJS instancia cada provider una sola vez (Singleton) y lo comparte en toda la aplicación para máximo rendimiento."
+  },
+  {
+    "id": "nestjs-008",
+    "question": "¿Qué ocurre en NestJS si un provider tiene Scope.REQUEST?",
+    "options": ["Se comparte entre todos los usuarios", "Se crea una nueva instancia por cada petición HTTP y se destruye al finalizar", "Se instancia solo una vez por módulo", "No permite inyección de dependencias"],
+    "correctIndex": 1,
+    "explanation": "Scope.REQUEST crea una instancia nueva en cada solicitud y provoca que los dependientes directos también adopten alcance por petición."
+  },
+  {
+    "id": "nestjs-009",
+    "question": "¿Qué interfaz debe implementar una clase para capturar y personalizar el formato de errores lanzados en NestJS?",
+    "options": ["CanActivate", "ExceptionFilter", "PipeTransform", "NestMiddleware"],
+    "correctIndex": 1,
+    "explanation": "Una clase decorada con @Catch() que implementa ExceptionFilter controla la respuesta HTTP enviada ante excepciones."
+  },
+  {
+    "id": "nestjs-010",
+    "question": "¿Cómo se resuelve una dependencia circular entre dos servicios en NestJS cuando no es posible refactorizar de inmediato?",
+    "options": ["Usando @Global()", "Usando forwardRef(() => OtroServicio)", "Usando Scope.TRANSIENT", "Usando @Optional()"],
+    "correctIndex": 1,
+    "explanation": "forwardRef() permite a NestJS diferir la resolución de referencia de clase hasta que ambas estén definidas."
+  },
+  {
+    "id": "nestjs-011",
+    "question": "¿Qué método de ciclo de vida de NestJS se ejecuta una vez que todas las dependencias del módulo han sido resueltas?",
+    "options": ["onApplicationShutdown", "onModuleInit", "beforeApplicationShutdown", "onModuleDestroy"],
+    "correctIndex": 1,
+    "explanation": "La interfaz OnModuleInit ejecuta onModuleInit() una vez inicializado el módulo anfitrión."
+  },
+  {
+    "id": "nestjs-012",
+    "question": "¿Qué opción de ValidationPipe elimina automáticamente propiedades del body que no estén decoradas en el DTO?",
+    "options": ["transform: true", "whitelist: true", "forbidUnknownValues: true", "skipMissingProperties: true"],
+    "correctIndex": 1,
+    "explanation": "whitelist: true filtra y descarta cualquier propiedad no declarada con decoradores de class-validator en el DTO."
+  },
+  {
+    "id": "nestjs-013",
+    "question": "¿Qué función cumple el decorador @Global() en un módulo de NestJS?",
+    "options": ["Expone los endpoints sin autenticación", "Hace que los providers exportados estén disponibles en toda la app sin reimportar el módulo", "Convierte todos los servicios en Scope.REQUEST", "Habilita CORS globalmente"],
+    "correctIndex": 1,
+    "explanation": "@Global() registra el módulo en el ámbito global para que sus exports puedan inyectarse en cualquier otro módulo."
+  },
+  {
+    "id": "nestjs-014",
+    "question": "¿Qué tipo de Custom Provider permite instanciar un servicio de forma asíncrona (por ejemplo, esperando ConfigService)?",
+    "options": ["useValue", "useClass", "useFactory", "useExisting"],
+    "correctIndex": 2,
+    "explanation": "useFactory acepta una función async e inyecta dependencias mediante el arreglo 'inject'."
+  },
+  {
+    "id": "nestjs-015",
+    "question": "¿Para qué sirve useExisting en la definición de un provider en NestJS?",
+    "options": ["Crear una copia clonada del servicio", "Crear un alias hacia un provider ya registrado sin instanciarlo dos veces", "Cargar un módulo externo", "Reemplazar un controlador"],
+    "correctIndex": 1,
+    "explanation": "useExisting crea un alias que apunta a la misma instancia de un provider existente."
+  },
+  {
+    "id": "nestjs-016",
+    "question": "¿Qué paquete oficial de NestJS permite cambiar el motor HTTP subyacente de Express a uno de mayor rendimiento?",
+    "options": ["@nestjs/platform-koa", "@nestjs/platform-fastify", "@nestjs/platform-hapi", "@nestjs/platform-http2"],
+    "correctIndex": 1,
+    "explanation": "@nestjs/platform-fastify adapta NestJS para correr sobre Fastify manteniendo los mismos decoradores."
+  },
+  {
+    "id": "nestjs-017",
+    "question": "¿Qué clase ofrece el módulo @nestjs/testing para crear un módulo aislado en pruebas unitarias o de integración?",
+    "options": ["TestBed", "Test.createTestingModule()", "MockModule.init()", "NestTestFactory"],
+    "correctIndex": 1,
+    "explanation": "Test.createTestingModule() permite declarar controllers, providers y sobrescribir dependencias con .overrideProvider()."
+  },
+  {
+    "id": "nestjs-018",
+    "question": "¿Qué decorador se usa en un controlador de microservicios NestJS para escuchar eventos sin esperar respuesta (fire-and-forget)?",
+    "options": ["@MessagePattern()", "@EventPattern()", "@SubscribeMessage()", "@OnEvent()"],
+    "correctIndex": 1,
+    "explanation": "@EventPattern() maneja comunicación basada en eventos unidireccionales, a diferencia de @MessagePattern() que es request-response."
+  },
+  {
+    "id": "nestjs-019",
+    "question": "¿Qué método se debe habilitar en main.ts para que NestJS escuche señales del sistema operativo como SIGTERM y ejecute hooks de cierre?",
+    "options": ["app.enableCors()", "app.enableShutdownHooks()", "app.useGlobalFilters()", "app.setGlobalPrefix()"],
+    "correctIndex": 1,
+    "explanation": "app.enableShutdownHooks() activa los hooks onModuleDestroy y onApplicationShutdown al recibir señales de terminación."
+  },
+  {
+    "id": "nestjs-020",
+    "question": "¿Qué utilidad de @nestjs/mapped-types crea un nuevo DTO haciendo opcionales todas las propiedades de un DTO base?",
+    "options": ["PickType", "OmitType", "PartialType", "IntersectionType"],
+    "correctIndex": 2,
+    "explanation": "PartialType(CreateUserDto) hereda reglas de validación convirtiendo cada campo en opcional, ideal para UpdateUserDto."
+  },
+  {
+    "id": "nestjs-021",
+    "question": "¿Cómo se accede al objeto Request subyacente dentro de un Guard o Interceptor en NestJS?",
+    "options": ["this.request", "context.switchToHttp().getRequest()", "ExecutionContext.getBody()", "HttpAdapter.request()"],
+    "correctIndex": 1,
+    "explanation": "ExecutionContext permite cambiar el contexto con switchToHttp().getRequest() para inspeccionar headers, usuario o ruta."
+  },
+  {
+    "id": "nestjs-022",
+    "question": "¿Qué función cumple Reflector en NestJS?",
+    "options": ["Clonar objetos DTO", "Leer metadatos personalizados adjuntados con SetMetadata() en clases o métodos", "Compilar esquemas GraphQL", "Generar documentación Swagger"],
+    "correctIndex": 1,
+    "explanation": "Reflector extrae metadatos definidos mediante decoradores personalizados (como @Roles('admin')) dentro de Guards o Interceptors."
+  },
+  {
+    "id": "nestjs-023",
+    "question": "¿Qué decorador de @nestjs/swagger documenta las posibles respuestas HTTP y códigos de estado de un endpoint?",
+    "options": ["@ApiProperty()", "@ApiTags()", "@ApiResponse()", "@ApiHeader()"],
+    "correctIndex": 2,
+    "explanation": "@ApiResponse({ status: 200, description: '...' }) describe el código de estado y esquema de salida en OpenAPI."
+  },
+  {
+    "id": "nestjs-024",
+    "question": "¿Cuál es la ventaja de usar Dynamic Modules (ej. forRoot / forRootAsync) en NestJS?",
+    "options": ["Evitar el uso de TypeScript", "Configurar y registrar providers dinámicamente según parámetros recibidos al importar el módulo", "Ejecutar código en el navegador", "Eliminar la necesidad de controladores"],
+    "correctIndex": 1,
+    "explanation": "Los Dynamic Modules permiten personalizar la configuración de un módulo reutilizable antes de registrarlo en el contenedor DI."
+  },
+  {
+    "id": "nestjs-025",
+    "question": "¿Qué excepción HTTP predefinida en @nestjs/common devuelve el código de estado 422?",
+    "options": ["BadRequestException", "UnprocessableEntityException", "ConflictException", "ForbiddenException"],
+    "correctIndex": 1,
+    "explanation": "UnprocessableEntityException corresponde al código HTTP 422 Unprocessable Entity."
+  },
+  {
+    "id": "nestjs-026",
+    "question": "¿Qué paquete oficial facilita la implementación de Health Checks (liveness/readiness) en NestJS?",
+    "options": ["@nestjs/schedule", "@nestjs/terminus", "@nestjs/config", "@nestjs/cqrs"],
+    "correctIndex": 1,
+    "explanation": "@nestjs/terminus ofrece indicadores de salud para bases de datos, memoria, disco y microservicios."
+  },
+  {
+    "id": "nestjs-027",
+    "question": "¿Qué diferencia hay entre @Param() y @Query() en un controlador NestJS?",
+    "options": ["@Param lee cabeceras y @Query lee cookies", "@Param extrae segmentos dinámicos de la ruta (/users/:id) y @Query extrae parámetros tras el '?' (?page=1)", "Son intercambiables", "@Query solo funciona en POST"],
+    "correctIndex": 1,
+    "explanation": "@Param accede a parámetros de ruta definidos con dos puntos, mientras @Query accede a query strings."
+  },
+  {
+    "id": "nestjs-028",
+    "question": "¿Cuál es la diferencia entre Middleware y Guard en NestJS respecto al contexto de ejecución?",
+    "options": ["El Middleware conoce el controlador y método exacto que se ejecutará", "El Guard tiene acceso a ExecutionContext y sabe qué controlador/handler se invocará; el Middleware no", "El Guard se ejecuta antes del Middleware", "No hay diferencia"],
+    "correctIndex": 1,
+    "explanation": "El Middleware solo recibe (req, res, next), mientras el Guard recibe ExecutionContext con referencia al handler y clase destino."
+  },
+  {
+    "id": "nestjs-029",
+    "question": "¿Qué hace el decorador @HttpCode(204) en un método de controlador?",
+    "options": ["Valida que el body tenga 204 bytes", "Cambia el código de estado HTTP de respuesta exitosa por defecto (200/201) a 204", "Limita el tiempo de espera a 204 ms", "Redirige la petición"],
+    "correctIndex": 1,
+    "explanation": "@HttpCode() sobrescribe el status code por defecto que NestJS devuelve cuando el método finaliza sin errores."
+  },
+  {
+    "id": "nestjs-030",
+    "question": "¿Qué paquete oficial de NestJS permite desacoplar comandos, consultas y eventos de dominio en arquitectura CQRS?",
+    "options": ["@nestjs/event-emitter", "@nestjs/cqrs", "@nestjs/bullmq", "@nestjs/microservices"],
+    "correctIndex": 1,
+    "explanation": "@nestjs/cqrs provee CommandBus, QueryBus, EventBus y Sagas para separar lectura y escritura."
+  },
+  {
+    "id": "aws-001",
+    "question": "¿Qué servicio de AWS ofrece almacenamiento de objetos altamente escalable?",
+    "options": ["EC2", "S3", "RDS", "Lambda"],
+    "correctIndex": 1,
+    "explanation": "Amazon S3 (Simple Storage Service) almacena objetos dentro de buckets con 99.999999999% de durabilidad."
+  },
+  {
+    "id": "aws-002",
+    "question": "¿Qué servicio de AWS es una base de datos NoSQL clave-valor y documental totalmente administrada con latencia de milisegundos?",
+    "options": ["Amazon Aurora", "Amazon DynamoDB", "Amazon Redshift", "Amazon ElastiCache"],
+    "correctIndex": 1,
+    "explanation": "Amazon DynamoDB es una base de datos NoSQL serverless de alto rendimiento."
+  },
+  {
+    "id": "aws-003",
+    "question": "¿Qué diferencia principal existe entre Amazon SQS y Amazon SNS?",
+    "options": ["SQS es Pub/Sub y SNS es cola punto a punto", "SQS es un servicio de colas (polling) y SNS es un servicio de mensajería Pub/Sub (push)", "SNS almacena archivos binarios", "SQS solo funciona con EC2"],
+    "correctIndex": 1,
+    "explanation": "SQS retiene mensajes en cola para ser consumidos por workers; SNS publica mensajes simultáneamente a múltiples suscriptores."
+  },
+  {
+    "id": "aws-004",
+    "question": "¿Qué servicio de AWS permite ejecutar contenedores en ECS o EKS sin aprovisionar ni administrar servidores EC2?",
+    "options": ["AWS Lambda", "AWS Fargate", "AWS Batch", "AWS Lightsail"],
+    "correctIndex": 1,
+    "explanation": "AWS Fargate es un motor de cómputo serverless para contenedores que gestiona la infraestructura subyacente."
+  },
+  {
+    "id": "aws-005",
+    "question": "¿Qué característica garantiza una cola Amazon SQS FIFO frente a una cola SQS Standard?",
+    "options": ["Rendimiento ilimitado sin control de orden", "Orden estricto de entrega y procesamiento exactamente una vez (sin duplicados)", "Menor costo por millón de peticiones", "Entrega directa por correo electrónico"],
+    "correctIndex": 1,
+    "explanation": "Las colas SQS FIFO preservan el orden exacto de los mensajes por grupo y evitan duplicados dentro de la ventana de deduplicación."
+  },
+  {
+    "id": "aws-006",
+    "question": "¿Qué servicio de AWS se utiliza para gestionar identidades, usuarios, roles y políticas de permisos?",
+    "options": ["AWS KMS", "AWS IAM", "AWS Cognito", "AWS Secrets Manager"],
+    "correctIndex": 1,
+    "explanation": "AWS Identity and Access Management (IAM) controla quién puede acceder a qué recursos de AWS y bajo qué condiciones."
+  },
+  {
+    "id": "aws-007",
+    "question": "¿Cuál es la buena práctica en AWS para otorgar permisos a una instancia EC2 o función Lambda para acceder a S3?",
+    "options": ["Guardar Access Keys en el código fuente", "Asignar un IAM Role al servicio", "Crear un usuario root por aplicación", "Hacer público el bucket S3"],
+    "correctIndex": 1,
+    "explanation": "Los IAM Roles proporcionan credenciales temporales rotadas automáticamente sin necesidad de almacenar claves estáticas."
+  },
+  {
+    "id": "aws-008",
+    "question": "¿Qué servicio de AWS ofrece un bus de eventos serverless para conectar aplicaciones mediante reglas y patrones de eventos?",
+    "options": ["Amazon Kinesis", "Amazon EventBridge", "AWS Step Functions", "AWS AppSync"],
+    "correctIndex": 1,
+    "explanation": "Amazon EventBridge enruta eventos en tiempo real desde servicios AWS, SaaS o apps propias hacia múltiples destinos."
+  },
+  {
+    "id": "aws-009",
+    "question": "¿Qué servicio de AWS permite orquestar flujos de trabajo complejos y máquinas de estado entre funciones Lambda y otros servicios?",
+    "options": ["AWS Step Functions", "AWS Glue", "Amazon MQ", "AWS CodePipeline"],
+    "correctIndex": 0,
+    "explanation": "AWS Step Functions coordina múltiples pasos con manejo visual de reintentos, ramificaciones y compensaciones."
+  },
+  {
+    "id": "aws-010",
+    "question": "¿Qué diferencia existe entre un Security Group y una Network ACL (NACL) en una VPC de AWS?",
+    "options": ["Security Group es stateless y NACL es stateful", "Security Group es stateful (a nivel instancia) y NACL es stateless (a nivel subred)", "NACL solo filtra tráfico DNS", "Security Group bloquea IPs específicas con reglas DENY explícitas"],
+    "correctIndex": 1,
+    "explanation": "Los Security Groups evalúan tráfico con estado (si entra, puede salir) y solo tienen reglas ALLOW; las NACLs son sin estado a nivel subred."
+  },
+  {
+    "id": "aws-011",
+    "question": "¿Qué servicio de AWS funciona como red de entrega de contenido (CDN) global de baja latencia?",
+    "options": ["AWS Global Accelerator", "Amazon CloudFront", "Amazon Route 53", "AWS Direct Connect"],
+    "correctIndex": 1,
+    "explanation": "Amazon CloudFront cachea contenido estático y dinámico en ubicaciones de borde (Edge Locations) en todo el mundo."
+  },
+  {
+    "id": "aws-012",
+    "question": "¿Qué servicio de AWS almacena, cifra y rota automáticamente credenciales de bases de datos y API keys?",
+    "options": ["AWS Systems Manager Parameter Store", "AWS Secrets Manager", "AWS Certificate Manager", "AWS Shield"],
+    "correctIndex": 1,
+    "explanation": "AWS Secrets Manager está diseñado específicamente para rotación automática nativa de secretos con RDS y otros servicios."
+  },
+  {
+    "id": "aws-013",
+    "question": "¿Qué hace una S3 Presigned URL?",
+    "options": ["Cifra permanentemente un bucket", "Otorga acceso temporal firmado para subir o descargar un objeto privado sin requerir credenciales AWS", "Acelera la transferencia por satélite", "Convierte un objeto en público para siempre"],
+    "correctIndex": 1,
+    "explanation": "Una URL prefirmada concede permisos temporales limitados por expiración para realizar una operación específica sobre un objeto S3."
+  },
+  {
+    "id": "aws-014",
+    "question": "¿Qué balanceador de carga de AWS opera en la Capa 7 (HTTP/HTTPS) con enrutamiento basado en rutas y host?",
+    "options": ["Network Load Balancer (NLB)", "Application Load Balancer (ALB)", "Gateway Load Balancer (GWLB)", "Classic Load Balancer"],
+    "correctIndex": 1,
+    "explanation": "El ALB inspecciona peticiones HTTP/HTTPS en capa de aplicación para enrutar por path, headers o dominio."
+  },
+  {
+    "id": "aws-015",
+    "question": "¿Qué servicio de AWS centraliza logs, métricas y alarmas de infraestructura y aplicaciones?",
+    "options": ["AWS CloudTrail", "Amazon CloudWatch", "AWS Config", "AWS X-Ray"],
+    "correctIndex": 1,
+    "explanation": "Amazon CloudWatch recopila métricas, registros (Logs) y dispara alarmas o acciones de autoescalado."
+  },
+  {
+    "id": "aws-016",
+    "question": "¿Cuál es la diferencia entre AWS CloudTrail y Amazon CloudWatch?",
+    "options": ["CloudTrail audita llamadas a la API de AWS (quién hizo qué) y CloudWatch monitorea rendimiento y logs", "CloudWatch audita seguridad IAM y CloudTrail mide CPU", "Son el mismo servicio renombrado", "CloudTrail solo funciona en S3"],
+    "correctIndex": 0,
+    "explanation": "CloudTrail registra la auditoría de gobernanza y eventos de API en la cuenta AWS; CloudWatch supervisa métricas operativas y logs."
+  },
+  {
+    "id": "aws-017",
+    "question": "¿Qué fenómeno ocurre en AWS Lambda cuando se invoca una función tras un periodo de inactividad y debe inicializar el runtime?",
+    "options": ["Throttling", "Cold Start", "Deadlock", "Cache Miss"],
+    "correctIndex": 1,
+    "explanation": "El Cold Start ocurre cuando AWS aprovisiona un nuevo entorno de ejecución e inicializa dependencias antes de ejecutar el handler."
+  },
+  {
+    "id": "aws-018",
+    "question": "¿Qué servicio de AWS proporciona caché en memoria compatible con Redis y Memcached?",
+    "options": ["Amazon DynamoDB DAX", "Amazon ElastiCache", "Amazon MemoryDB", "Amazon RDS Proxy"],
+    "correctIndex": 1,
+    "explanation": "Amazon ElastiCache ofrece despliegues administrados de Redis/Valkey y Memcached en memoria."
+  },
+  {
+    "id": "aws-019",
+    "question": "¿Qué clase de almacenamiento de Amazon S3 está pensada para archivado a largo plazo con recuperación en horas y costo mínimo?",
+    "options": ["S3 Standard", "S3 Intelligent-Tiering", "S3 Glacier Deep Archive", "S3 One Zone-IA"],
+    "correctIndex": 2,
+    "explanation": "S3 Glacier Deep Archive ofrece el menor costo de almacenamiento para datos que rara vez se consultan."
+  },
+  {
+    "id": "aws-020",
+    "question": "¿Qué servicio de AWS permite publicar, mantener, monitorear y proteger APIs REST, HTTP y WebSocket?",
+    "options": ["Amazon API Gateway", "AWS App Runner", "Amazon VPC Lattice", "AWS Direct Connect"],
+    "correctIndex": 0,
+    "explanation": "Amazon API Gateway actúa como puerta de entrada gestionando autenticación, throttling, caché y enrutamiento de APIs."
+  },
+  {
+    "id": "aws-021",
+    "question": "¿Qué servicio de AWS facilita el rastreo distribuido (distributed tracing) para analizar latencias entre microservicios?",
+    "options": ["AWS Inspector", "AWS X-Ray", "AWS GuardDuty", "AWS Macie"],
+    "correctIndex": 1,
+    "explanation": "AWS X-Ray genera mapas de servicio y trazas de extremo a extremo para detectar cuellos de botella."
+  },
+  {
+    "id": "aws-022",
+    "question": "¿Qué recurso de red en una VPC permite que instancias en una subred privada salgan a Internet sin recibir conexiones entrantes desde Internet?",
+    "options": ["Internet Gateway", "NAT Gateway", "VPC Peering", "Transit Gateway"],
+    "correctIndex": 1,
+    "explanation": "Un NAT Gateway situado en una subred pública traduce las peticiones salientes de subredes privadas hacia Internet."
+  },
+  {
+    "id": "aws-023",
+    "question": "¿Qué hace una Dead-Letter Queue (DLQ) configurada en Amazon SQS?",
+    "options": ["Elimina mensajes antiguos después de 1 minuto", "Almacena mensajes que no pudieron procesarse tras un número máximo de reintentos", "Duplica mensajes para alta disponibilidad", "Cifra mensajes con KMS"],
+    "correctIndex": 1,
+    "explanation": "La DLQ aísla mensajes problemáticos ('poison pills') para analizarlos sin bloquear el procesamiento de la cola principal."
+  },
+  {
+    "id": "aws-024",
+    "question": "¿Qué servicio de AWS gestiona el registro de imágenes de contenedores Docker?",
+    "options": ["Amazon ECS", "Amazon ECR", "Amazon EKS", "AWS CodeArtifact"],
+    "correctIndex": 1,
+    "explanation": "Amazon Elastic Container Registry (ECR) almacena, versiona y escanea imágenes de contenedores."
+  },
+  {
+    "id": "aws-025",
+    "question": "¿Qué servicio de AWS proporciona un clúster de Kubernetes administrado?",
+    "options": ["Amazon ECS", "Amazon EKS", "AWS Fargate", "AWS Batch"],
+    "correctIndex": 1,
+    "explanation": "Amazon Elastic Kubernetes Service (EKS) administra el plano de control de Kubernetes en AWS."
+  },
+  {
+    "id": "aws-026",
+    "question": "¿Qué servicio de AWS DNS enruta tráfico de usuarios hacia aplicaciones y soporta políticas de enrutamiento por latencia o geolocalización?",
+    "options": ["Amazon CloudFront", "Amazon Route 53", "AWS PrivateLink", "Amazon VPC"],
+    "correctIndex": 1,
+    "explanation": "Amazon Route 53 es el servicio DNS escalable y registrador de dominios de AWS."
+  },
+  {
+    "id": "aws-027",
+    "question": "¿Qué característica de Amazon RDS replica sincrónicamente los datos a una instancia en otra Zona de Disponibilidad para alta disponibilidad?",
+    "options": ["Read Replica", "Multi-AZ Deployment", "RDS Proxy", "Automated Snapshots"],
+    "correctIndex": 1,
+    "explanation": "Multi-AZ mantiene una réplica en espera sincrónica con conmutación por error (failover) automática."
+  },
+  {
+    "id": "aws-028",
+    "question": "¿Para qué sirve Amazon RDS Proxy en arquitecturas serverless con AWS Lambda?",
+    "options": ["Migrar datos de MongoDB a PostgreSQL", "Administrar un pool de conexiones compartidas evitando agotar las conexiones de la base de datos", "Cifrar tablas en disco", "Ejecutar consultas GraphQL"],
+    "correctIndex": 1,
+    "explanation": "RDS Proxy agrupa y reutiliza conexiones de base de datos ante picos de invocaciones simultáneas de Lambda."
+  },
+  {
+    "id": "aws-029",
+    "question": "¿Qué servicio de AWS protege aplicaciones web contra ataques comunes como SQL Injection y Cross-Site Scripting (XSS)?",
+    "options": ["AWS Shield", "AWS WAF", "AWS KMS", "AWS Artifact"],
+    "correctIndex": 1,
+    "explanation": "AWS Web Application Firewall (WAF) filtra tráfico HTTP/HTTPS malicioso frente a CloudFront, ALB o API Gateway."
+  },
+  {
+    "id": "aws-030",
+    "question": "¿Qué servicio de AWS proporciona autenticación y gestión de usuarios (sign-up/sign-in, OAuth2, JWT) para aplicaciones móviles y web?",
+    "options": ["AWS IAM", "Amazon Cognito", "AWS Directory Service", "AWS SSO"],
+    "correctIndex": 1,
+    "explanation": "Amazon Cognito gestiona User Pools e Identity Pools emitiendo tokens JWT estándar."
+  },
+  {
+    "id": "azure-001",
+    "question": "¿Qué servicio de Azure ejecuta contenedores serverless con escalado automático basado en eventos o tráfico HTTP?",
+    "options": ["Azure Functions", "Azure Container Apps", "Azure Blob Storage", "Azure DNS"],
+    "correctIndex": 1,
+    "explanation": "Azure Container Apps ejecuta microservicios en contenedores sobre Kubernetes administrado con escalado KEDA."
+  },
+  {
+    "id": "azure-002",
+    "question": "¿Qué diferencia principal existe entre Azure Service Bus y Azure Storage Queue?",
+    "options": ["Storage Queue soporta temas Pub/Sub y sesiones FIFO", "Service Bus ofrece mensajería empresarial con Topics/Subscriptions, FIFO (sesiones) y dead-lettering avanzado", "Service Bus es más barato para colas gigantes de más de 80 GB", "No existen diferencias funcionales"],
+    "correctIndex": 1,
+    "explanation": "Azure Service Bus es un broker empresarial (AMQP) con Pub/Sub y garantías de orden; Storage Queue es una cola HTTP simple de gran capacidad."
+  },
+  {
+    "id": "azure-003",
+    "question": "¿Qué característica de Microsoft Entra ID (antes Azure AD) permite a una aplicación en Azure autenticarse contra Key Vault o Storage sin guardar credenciales en código?",
+    "options": ["SAS Token", "Managed Identity", "Service Principal con secreto fijo", "Shared Access Key"],
+    "correctIndex": 1,
+    "explanation": "Managed Identity proporciona una identidad administrada automáticamente por Azure para obtener tokens sin almacenar secretos."
+  },
+  {
+    "id": "azure-004",
+    "question": "¿Qué servicio de Azure actúa como puerta de enlace centralizada para publicar, transformar, proteger y limitar tasas (rate limit) de APIs?",
+    "options": ["Azure Front Door", "Azure API Management (APIM)", "Azure Application Gateway", "Azure Traffic Manager"],
+    "correctIndex": 1,
+    "explanation": "Azure API Management (APIM) gestiona políticas de entrada/salida, validación JWT, caching y cuotas para APIs."
+  },
+  {
+    "id": "azure-005",
+    "question": "¿Qué servicio de Azure se utiliza para almacenar de forma segura secretos, claves criptográficas y certificados?",
+    "options": ["Azure App Configuration", "Azure Key Vault", "Azure Sentinel", "Azure Bastion"],
+    "correctIndex": 1,
+    "explanation": "Azure Key Vault protege secretos, llaves y certificados respaldados por HSM y controlados mediante RBAC o políticas de acceso."
+  },
+  {
+    "id": "azure-006",
+    "question": "¿Qué servicio de Azure permite construir pipelines ETL/ELT visuales y mover datos a gran escala entre orígenes como Oracle, Blob Storage y Azure SQL?",
+    "options": ["Azure Logic Apps", "Azure Data Factory", "Azure Event Grid", "Azure Stream Analytics"],
+    "correctIndex": 1,
+    "explanation": "Azure Data Factory (ADF) orquesta actividades de copia y transformación de datos entre decenas de conectores."
+  },
+  {
+    "id": "azure-007",
+    "question": "¿Qué plataforma de cómputo serverless en Azure ejecuta fragmentos de código disparados por eventos (HTTP, Queue, Blob, Timer)?",
+    "options": ["Azure App Service", "Azure Functions", "Azure Batch", "Azure Virtual Machines"],
+    "correctIndex": 1,
+    "explanation": "Azure Functions permite ejecutar código orientado a eventos escalando bajo demanda."
+  },
+  {
+    "id": "azure-008",
+    "question": "¿Cuál es la diferencia principal entre Azure Event Grid y Azure Event Hubs?",
+    "options": ["Event Grid ingesta millones de eventos de telemetría por segundo", "Event Grid enruta eventos discretos (ej. Blob creado) de forma reactiva; Event Hubs es un pipeline de streaming de big data", "Event Hubs es solo para correos", "Event Grid reemplaza a Service Bus"],
+    "correctIndex": 1,
+    "explanation": "Event Grid es un broker reactivo Pub/Sub para eventos de estado; Event Hubs es una plataforma de streaming de alto rendimiento similar a Kafka."
+  },
+  {
+    "id": "azure-009",
+    "question": "¿Qué servicio de Azure ofrece una base de datos NoSQL multimodelo distribuida globalmente con latencia garantizada de un dígito en milisegundos?",
+    "options": ["Azure SQL Database", "Azure Cosmos DB", "Azure Table Storage", "Azure Database for PostgreSQL"],
+    "correctIndex": 1,
+    "explanation": "Azure Cosmos DB ofrece distribución global llave en mano y múltiples niveles de consistencia."
+  },
+  {
+    "id": "azure-010",
+    "question": "¿Qué herramienta de observabilidad en Azure permite consultar logs estructurados y métricas mediante el lenguaje KQL (Kusto Query Language)?",
+    "options": ["Azure Advisor", "Log Analytics Workspace (Azure Monitor)", "Azure Policy", "Azure Blueprints"],
+    "correctIndex": 1,
+    "explanation": "Log Analytics Workspace almacena registros de Azure Monitor y Application Insights para consultas analíticas con KQL."
+  },
+  {
+    "id": "azure-011",
+    "question": "¿Qué servicio de Azure Kubernetes administra el plano de control de Kubernetes sin costo adicional por el control plane?",
+    "options": ["Azure Container Instances (ACI)", "Azure Kubernetes Service (AKS)", "Azure Service Fabric", "Azure Red Hat OpenShift"],
+    "correctIndex": 1,
+    "explanation": "Azure Kubernetes Service (AKS) gestiona el plano de control de Kubernetes integrándose con ACR, Key Vault y Entra ID."
+  },
+  {
+    "id": "azure-012",
+    "question": "¿Qué mecanismo permite a los pods en AKS autenticarse usando una Managed Identity de Entra ID mediante federación OIDC?",
+    "options": ["Pod Identity v1", "Azure Workload Identity", "Kubelet Identity", "SAS Key"],
+    "correctIndex": 1,
+    "explanation": "Azure Workload Identity integra Kubernetes Service Accounts con Entra ID mediante federación de credenciales OIDC."
+  },
+  {
+    "id": "azure-013",
+    "question": "¿Qué servicio de Azure almacena imágenes de contenedores privadas y permite compilarlas en la nube mediante ACR Tasks?",
+    "options": ["Azure Artifacts", "Azure Container Registry (ACR)", "Azure Blob Storage", "Azure Repos"],
+    "correctIndex": 1,
+    "explanation": "Azure Container Registry (ACR) es un registro privado basado en Docker Registry 2.0."
+  },
+  {
+    "id": "azure-014",
+    "question": "¿Qué nivel de acceso (Access Tier) de Azure Blob Storage está optimizado para datos que raramente se leen y se conservan al menos 180 días?",
+    "options": ["Hot", "Cool", "Cold", "Archive"],
+    "correctIndex": 3,
+    "explanation": "El nivel Archive ofrece el costo de almacenamiento más bajo en Blob Storage para datos offline con rehidratación en horas."
+  },
+  {
+    "id": "azure-015",
+    "question": "¿Qué componente de Azure Monitor proporciona APM (Application Performance Monitoring), mapas de dependencias y rastreo distribuido de peticiones?",
+    "options": ["Azure Network Watcher", "Application Insights", "Azure Service Health", "Azure Bastion"],
+    "correctIndex": 1,
+    "explanation": "Application Insights instrumenta aplicaciones para capturar tiempos de respuesta, excepciones y trazas distribuidas."
+  },
+  {
+    "id": "azure-016",
+    "question": "¿Qué permite una Shared Access Signature (SAS) en Azure Storage?",
+    "options": ["Crear cuentas de usuario en Entra ID", "Delegar acceso granular y temporal a recursos de Storage sin exponer la clave maestra de la cuenta", "Cifrar discos virtuales", "Conectar dos redes virtuales"],
+    "correctIndex": 1,
+    "explanation": "Un token SAS firma parámetros de permisos, recursos y expiración para dar acceso temporal restringido."
+  },
+  {
+    "id": "azure-017",
+    "question": "¿Qué servicio de Azure permite centralizar feature flags y configuraciones dinámicas no secretas de múltiples microservicios?",
+    "options": ["Azure Key Vault", "Azure App Configuration", "Azure Automation", "Azure Migrate"],
+    "correctIndex": 1,
+    "explanation": "Azure App Configuration administra configuraciones jerárquicas y feature flags en tiempo real."
+  },
+  {
+    "id": "azure-018",
+    "question": "¿Qué servicio de Azure proporciona un balanceador de carga HTTP/HTTPS regional de Capa 7 con Web Application Firewall (WAF) integrado?",
+    "options": ["Azure Load Balancer", "Azure Application Gateway", "Azure Traffic Manager", "Azure VPN Gateway"],
+    "correctIndex": 1,
+    "explanation": "Azure Application Gateway es un controlador de entrega de aplicaciones en Capa 7 con enrutamiento por URL y WAF."
+  },
+  {
+    "id": "azure-019",
+    "question": "¿Qué rol RBAC de Azure Storage permite leer, escribir y eliminar blobs y contenedores en una cuenta de almacenamiento?",
+    "options": ["Reader", "Storage Blob Data Contributor", "Storage Account Contributor", "Monitoring Contributor"],
+    "correctIndex": 1,
+    "explanation": "Storage Blob Data Contributor otorga permisos en el plano de datos para operaciones sobre contenedores y blobs."
+  },
+  {
+    "id": "azure-020",
+    "question": "¿Qué servicio de Azure ofrece instancias administradas de Redis en memoria para caché distribuida?",
+    "options": ["Azure Cosmos DB", "Azure Cache for Redis", "Azure SQL Elastic Pool", "Azure Data Lake"],
+    "correctIndex": 1,
+    "explanation": "Azure Cache for Redis proporciona un almacén de datos en memoria administrado para acelerar aplicaciones."
+  },
+  {
+    "id": "azure-021",
+    "question": "¿Qué servicio de red de Azure permite exponer un servicio PaaS (como Azure SQL o Key Vault) dentro de una VNet mediante una IP privada?",
+    "options": ["Service Endpoint", "Azure Private Link / Private Endpoint", "NAT Gateway", "Azure Bastion"],
+    "correctIndex": 1,
+    "explanation": "Private Endpoint asigna una interfaz de red con IP privada de tu VNet al recurso PaaS, evitando tráfico por Internet público."
+  },
+  {
+    "id": "azure-022",
+    "question": "¿Qué servicio de Azure permite diseñar flujos de integración y automatización empresarial con conectores preconstruidos sin escribir código?",
+    "options": ["Azure Functions", "Azure Logic Apps", "Azure Batch", "Azure DevTest Labs"],
+    "correctIndex": 1,
+    "explanation": "Azure Logic Apps es un motor iPaaS visual con cientos de conectores para integrar sistemas SaaS y empresariales."
+  },
+  {
+    "id": "azure-023",
+    "question": "¿Qué concepto en Azure asegura que los recursos estén protegidos frente a fallos físicos dentro de un mismo centro de datos o entre centros separados en una región?",
+    "options": ["Resource Groups", "Availability Zones", "Management Groups", "Tags"],
+    "correctIndex": 1,
+    "explanation": "Las Availability Zones son ubicaciones físicas independientes dentro de una región de Azure con energía, red y refrigeración propias."
+  },
+  {
+    "id": "azure-024",
+    "question": "¿Qué servicio de Azure permite ejecutar aplicaciones web y APIs PaaS sin administrar el sistema operativo con soporte nativo para despliegue por slots?",
+    "options": ["Azure App Service", "Azure Virtual Machine Scale Sets", "Azure Dedicated Host", "Azure CycleCloud"],
+    "correctIndex": 0,
+    "explanation": "Azure App Service es una plataforma PaaS para alojar aplicaciones web y APIs REST con autoscale y deployment slots."
+  },
+  {
+    "id": "azure-025",
+    "question": "¿Para qué sirven los Deployment Slots en Azure App Service?",
+    "options": ["Aumentar la capacidad de disco", "Desplegar una nueva versión en staging y hacer intercambio (swap) sin tiempo de inactividad", "Particionar bases de datos SQL", "Guardar copias de seguridad de logs"],
+    "correctIndex": 1,
+    "explanation": "Los Deployment Slots permiten validar versiones previas en producción y realizar un swap instantáneo con rollback rápido."
+  },
+  {
+    "id": "patterns-001",
+    "question": "¿Qué patrón desacopla productores y consumidores mediante una cola de mensajes?",
+    "options": ["Singleton", "Observer", "Message Queue / Pub-Sub", "Decorator"],
+    "correctIndex": 2,
+    "explanation": "Las colas de mensajes permiten comunicación asíncrona y desacoplada entre servicios."
+  },
+  {
+    "id": "patterns-002",
+    "question": "¿Qué patrón estructural permite envolver un objeto para añadirle comportamiento dinámicamente sin modificar su clase original?",
+    "options": ["Adapter", "Decorator", "Facade", "Proxy"],
+    "correctIndex": 1,
+    "explanation": "El patrón Decorator envuelve un objeto implementando su misma interfaz para extender su funcionalidad en tiempo de ejecución."
+  },
+  {
+    "id": "patterns-003",
+    "question": "¿Qué patrón de comportamiento permite definir una familia de algoritmos, encapsular cada uno y hacerlos intercambiables en tiempo de ejecución?",
+    "options": ["Template Method", "Strategy", "State", "Command"],
+    "correctIndex": 1,
+    "explanation": "Strategy elimina condicionales complejos delegando el algoritmo a objetos intercambiables que comparten una interfaz."
+  },
+  {
+    "id": "patterns-004",
+    "question": "¿Qué patrón creacional delega la instanciación de objetos a subclases o métodos especializados sin exponer la lógica de creación al cliente?",
+    "options": ["Singleton", "Factory Method", "Prototype", "Builder"],
+    "correctIndex": 1,
+    "explanation": "Factory Method define una interfaz para crear un objeto, permitiendo decidir qué clase concreta instanciar."
+  },
+  {
+    "id": "patterns-005",
+    "question": "¿Qué patrón creacional es ideal para construir paso a paso objetos complejos con múltiples configuraciones opcionales?",
+    "options": ["Builder", "Abstract Factory", "Flyweight", "Adapter"],
+    "correctIndex": 0,
+    "explanation": "El patrón Builder separa la construcción de un objeto complejo de su representación, evitando constructores telescópicos."
+  },
+  {
+    "id": "patterns-006",
+    "question": "¿Qué patrón estructural convierte la interfaz de una clase externa en otra interfaz que el cliente espera?",
+    "options": ["Bridge", "Adapter", "Composite", "Decorator"],
+    "correctIndex": 1,
+    "explanation": "Adapter actúa como traductor entre dos interfaces incompatibles (muy usado en Arquitectura Hexagonal)."
+  },
+  {
+    "id": "patterns-007",
+    "question": "¿Qué patrón estructural proporciona una interfaz unificada y simplificada a un conjunto complejo de subsistemas?",
+    "options": ["Facade", "Proxy", "Flyweight", "Mediator"],
+    "correctIndex": 0,
+    "explanation": "Facade oculta la complejidad interna de múltiples clases ofreciendo un punto de entrada simple."
+  },
+  {
+    "id": "patterns-008",
+    "question": "¿Qué patrón estructural actúa como sustituto o representante de otro objeto para controlar su acceso, añadir caché o lazy loading?",
+    "options": ["Adapter", "Proxy", "Bridge", "Visitor"],
+    "correctIndex": 1,
+    "explanation": "Proxy comparte la misma interfaz que el objeto real para interceptar llamadas (seguridad, caché, logging)."
+  },
+  {
+    "id": "patterns-009",
+    "question": "¿Qué patrón de comportamiento establece una dependencia uno-a-muchos para que cuando un objeto cambie de estado, todos sus suscriptores sean notificados?",
+    "options": ["Chain of Responsibility", "Observer", "Memento", "Iterator"],
+    "correctIndex": 1,
+    "explanation": "Observer desacopla el sujeto emisor de los observadores que reaccionan a sus cambios."
+  },
+  {
+    "id": "patterns-010",
+    "question": "¿Qué patrón de comportamiento encadena objetos receptores pasando una petición a lo largo de la cadena hasta que alguno la procese?",
+    "options": ["Chain of Responsibility", "Command", "State", "Mediator"],
+    "correctIndex": 0,
+    "explanation": "Chain of Responsibility es la base de los middlewares HTTP: cada eslabón decide si procesa o pasa al siguiente."
+  },
+  {
+    "id": "patterns-011",
+    "question": "¿Qué patrón encapsula una solicitud como un objeto, permitiendo parametrizar, encolar o deshacer operaciones?",
+    "options": ["Strategy", "Command", "Template Method", "Factory"],
+    "correctIndex": 1,
+    "explanation": "Command convierte peticiones en objetos independientes con métodos como execute() y undo()."
+  },
+  {
+    "id": "patterns-012",
+    "question": "¿Qué patrón de resiliencia evita que un servicio siga llamando repetidamente a una dependencia caída, fallando rápido hasta que se recupere?",
+    "options": ["Bulkhead", "Circuit Breaker", "Retry", "Sidecar"],
+    "correctIndex": 1,
+    "explanation": "Circuit Breaker pasa por estados Closed, Open y Half-Open para evitar fallos en cascada y dar tiempo de recuperación."
+  },
+  {
+    "id": "patterns-013",
+    "question": "¿Qué patrón de resiliencia aísla recursos (pools de hilos o conexiones) por servicio para que la falla de uno no hunda toda la aplicación?",
+    "options": ["Circuit Breaker", "Bulkhead", "Throttling", "Cache-Aside"],
+    "correctIndex": 1,
+    "explanation": "Inspirado en los compartimentos estancos de los barcos, Bulkhead limita el impacto de fallos aislados."
+  },
+  {
+    "id": "patterns-014",
+    "question": "¿Qué patrón garantiza que un evento se publique en un broker de mensajes de forma atómica junto con la transacción en base de datos?",
+    "options": ["Saga", "Transactional Outbox", "Event Sourcing", "CQRS"],
+    "correctIndex": 1,
+    "explanation": "Transactional Outbox guarda el evento en una tabla outbox dentro de la misma transacción DB para luego ser publicado de forma fiable."
+  },
+  {
+    "id": "patterns-015",
+    "question": "¿Qué patrón gestiona transacciones distribuidas entre múltiples microservicios mediante eventos locales y transacciones compensatorias?",
+    "options": ["Two-Phase Commit (2PC)", "Saga", "Strangler Fig", "API Gateway"],
+    "correctIndex": 1,
+    "explanation": "Saga coordina pasos locales secuenciales (por coreografía u orquestación) y ejecuta compensaciones si un paso falla."
+  },
+  {
+    "id": "patterns-016",
+    "question": "¿Qué patrón de migración permite reemplazar gradualmente un sistema monolítico heredado interceptando rutas hacia nuevos microservicios?",
+    "options": ["Sidecar", "Strangler Fig", "Ambassador", "Anti-Corruption Layer"],
+    "correctIndex": 1,
+    "explanation": "Strangler Fig rodea progresivamente al monolito redirigiendo funcionalidades nuevas hasta retirar el sistema antiguo."
+  },
+  {
+    "id": "patterns-017",
+    "question": "¿Qué patrón crea una capa traductora para evitar que el modelo de datos de un sistema externo o legado contamine nuestro dominio limpio?",
+    "options": ["Anti-Corruption Layer (ACL)", "Facade", "Repository", "Unit of Work"],
+    "correctIndex": 0,
+    "explanation": "La Anti-Corruption Layer traduce modelos y semántica entre contextos delimitados distintos."
+  },
+  {
+    "id": "patterns-018",
+    "question": "¿Qué patrón de caché hace que la aplicación lea primero de caché y, ante un cache miss, lea de la base de datos y pueble la caché?",
+    "options": ["Write-Through", "Cache-Aside (Lazy Loading)", "Write-Behind", "Refresh-Ahead"],
+    "correctIndex": 1,
+    "explanation": "En Cache-Aside la aplicación gestiona explícitamente la consulta y escritura en caché solo cuando se solicitan los datos."
+  },
+  {
+    "id": "patterns-019",
+    "question": "¿Qué patrón de despliegue adjunta un contenedor auxiliar junto al contenedor principal del pod para tareas como logs, proxies o mTLS?",
+    "options": ["Adapter", "Sidecar", "Init Container", "DaemonSet"],
+    "correctIndex": 1,
+    "explanation": "Sidecar extiende funcionalidades de un servicio (observabilidad, service mesh) en el mismo ciclo de vida del pod."
+  },
+  {
+    "id": "patterns-020",
+    "question": "¿Qué principio SOLID establece que las clases deben estar abiertas para extensión pero cerradas para modificación?",
+    "options": ["Single Responsibility", "Open/Closed Principle", "Liskov Substitution", "Dependency Inversion"],
+    "correctIndex": 1,
+    "explanation": "El principio Abierto/Cerrado promueve añadir comportamientos mediante interfaces o composición sin alterar código probado."
+  },
+  {
+    "id": "patterns-021",
+    "question": "¿Qué principio SOLID indica que los módulos de alto nivel no deben depender de módulos de bajo nivel, sino ambos de abstracciones?",
+    "options": ["Interface Segregation", "Dependency Inversion Principle", "Single Responsibility", "Liskov Substitution"],
+    "correctIndex": 1,
+    "explanation": "Dependency Inversion es la base de la inyección de dependencias y la Arquitectura Limpia/Hexagonal."
+  },
+  {
+    "id": "patterns-022",
+    "question": "¿Qué patrón de acceso a datos abstrae la persistencia presentando una colección en memoria de entidades de dominio?",
+    "options": ["Active Record", "Repository", "Data Transfer Object", "Singleton"],
+    "correctIndex": 1,
+    "explanation": "El patrón Repository desacopla la lógica de dominio de los detalles específicos de SQL u ORMs."
+  },
+  {
+    "id": "patterns-023",
+    "question": "¿Qué patrón mantiene una lista de objetos afectados por una transacción de negocio y coordina la escritura de cambios de forma atómica?",
+    "options": ["Unit of Work", "Specification", "Data Mapper", "Identity Map"],
+    "correctIndex": 0,
+    "explanation": "Unit of Work rastrea cambios en múltiples entidades y confirma todo en una sola transacción."
+  },
+  {
+    "id": "patterns-024",
+    "question": "¿Qué patrón permite combinar reglas de negocio booleanas (AND, OR, NOT) para filtrar o validar entidades de dominio de forma reutilizable?",
+    "options": ["Specification", "Memento", "State", "Flyweight"],
+    "correctIndex": 0,
+    "explanation": "Specification encapsula reglas de selección o validación en objetos componibles."
+  },
+  {
+    "id": "patterns-025",
+    "question": "¿Qué patrón creacional garantiza que una clase tenga una única instancia global y proporciona un punto de acceso a ella?",
+    "options": ["Prototype", "Singleton", "Factory", "Builder"],
+    "correctIndex": 1,
+    "explanation": "Singleton restringe la instanciación de una clase a un único objeto compartido."
+  },
+  {
+    "id": "patterns-026",
+    "question": "¿Qué patrón de comportamiento permite que un objeto altere su comportamiento cuando su estado interno cambia, pareciendo cambiar de clase?",
+    "options": ["Strategy", "State", "Observer", "Mediator"],
+    "correctIndex": 1,
+    "explanation": "El patrón State encapsula cada estado en una clase distinta y delega las transiciones de estado."
+  },
+  {
+    "id": "patterns-027",
+    "question": "¿Qué patrón estructural reduce el consumo de memoria compartiendo estado intrínseco inmutable entre miles de objetos similares?",
+    "options": ["Composite", "Flyweight", "Bridge", "Proxy"],
+    "correctIndex": 1,
+    "explanation": "Flyweight separa el estado compartido (intrínseco) del contextual (extrínseco) para ahorrar RAM."
+  },
+  {
+    "id": "patterns-028",
+    "question": "¿Qué patrón de arquitectura organiza el código por casos de uso verticales completos (API, lógica, datos) en lugar de capas horizontales globales?",
+    "options": ["Layered N-Tier", "Vertical Slice Architecture", "MVC clásico", "Microkernel"],
+    "correctIndex": 1,
+    "explanation": "Vertical Slice Architecture minimiza el acoplamiento entre features agrupando todo lo necesario para cada caso de uso."
+  },
+  {
+    "id": "patterns-029",
+    "question": "¿Cuál es la regla fundamental de dependencias en Clean Architecture y Arquitectura Hexagonal?",
+    "options": ["El dominio depende de la base de datos", "Las dependencias siempre apuntan hacia adentro (hacia el dominio); la infraestructura depende del dominio", "Los controladores contienen las reglas de negocio", "No se permiten interfaces"],
+    "correctIndex": 1,
+    "explanation": "El núcleo del dominio no conoce frameworks ni bases de datos; los adaptadores externos implementan puertos definidos adentro."
+  },
+  {
+    "id": "patterns-030",
+    "question": "¿Qué patrón de diseño evita que múltiples clientes disparen simultáneamente la misma consulta pesada a la base de datos cuando expira una clave en caché?",
+    "options": ["Cache Stampede Protection / Request Coalescing", "Write-Around", "Double Checked Locking", "Round Robin"],
+    "correctIndex": 0,
+    "explanation": "El coalescing o bloqueo distribuido permite que solo una petición reconstruya la caché mientras las demás esperan el resultado."
+  },
+  {
+    "id": "backend-001",
+    "question": "¿Qué significa que una operación o endpoint HTTP sea idempotente?",
+    "options": ["Que siempre responde en menos de 10 ms", "Que ejecutarla múltiples veces con los mismos parámetros produce el mismo estado final sin efectos duplicados", "Que no requiere autenticación", "Que solo usa el método GET"],
+    "correctIndex": 1,
+    "explanation": "La idempotencia evita cobros o registros duplicados ante reintentos de red mediante claves de idempotencia (Idempotency-Key)."
+  },
+  {
+    "id": "backend-002",
+    "question": "¿Cuál es la diferencia semántica entre los métodos HTTP PUT y PATCH?",
+    "options": ["PUT es para crear y PATCH para borrar", "PUT reemplaza el recurso completo y PATCH aplica una modificación parcial", "PATCH es idempotente y PUT nunca lo es", "No hay diferencia"],
+    "correctIndex": 1,
+    "explanation": "PUT envía la representación completa del recurso; PATCH envía únicamente los cambios parciales a aplicar."
+  },
+  {
+    "id": "backend-003",
+    "question": "¿Qué código de estado HTTP indica que el cliente superó el límite de peticiones permitidas (Rate Limiting)?",
+    "options": ["403 Forbidden", "429 Too Many Requests", "503 Service Unavailable", "409 Conflict"],
+    "correctIndex": 1,
+    "explanation": "HTTP 429 informa que el cliente ha enviado demasiadas solicitudes en un intervalo de tiempo dado."
+  },
+  {
+    "id": "backend-004",
+    "question": "¿Qué código de estado HTTP es el más apropiado cuando una petición no puede completarse por un conflicto de estado (ej. email ya registrado o versión optimista desactualizada)?",
+    "options": ["400 Bad Request", "409 Conflict", "404 Not Found", "422 Unprocessable Entity"],
+    "correctIndex": 1,
+    "explanation": "HTTP 409 Conflict indica conflicto con el estado actual del recurso en el servidor."
+  },
+  {
+    "id": "backend-005",
+    "question": "¿Qué propiedad ACID de las bases de datos relacionales garantiza que una transacción se ejecute completamente o no deje ningún efecto parcial?",
+    "options": ["Consistencia", "Atomicidad", "Aislamiento", "Durabilidad"],
+    "correctIndex": 1,
+    "explanation": "La Atomicidad asegura el comportamiento 'todo o nada' mediante commit o rollback."
+  },
+  {
+    "id": "backend-006",
+    "question": "¿Qué nivel de aislamiento SQL evita lecturas sucias (dirty reads) pero aún permite lecturas no repetibles?",
+    "options": ["Read Uncommitted", "Read Committed", "Repeatable Read", "Serializable"],
+    "correctIndex": 1,
+    "explanation": "Read Committed (por defecto en PostgreSQL y SQL Server) solo permite leer datos ya confirmados."
+  },
+  {
+    "id": "backend-007",
+    "question": "¿Qué problema de rendimiento ocurre en ORMs cuando se ejecuta 1 consulta para traer N registros y luego N consultas adicionales para traer sus relaciones?",
+    "options": ["Deadlock", "Problema N+1", "Full Table Scan", "Cartesian Explosion"],
+    "correctIndex": 1,
+    "explanation": "El problema N+1 degrada severamente la latencia y se resuelve con eager loading (JOINs) o DataLoaders."
+  },
+  {
+    "id": "backend-008",
+    "question": "¿Por qué la paginación por cursor (keyset pagination) escala mejor que OFFSET/LIMIT en tablas con millones de filas?",
+    "options": ["Porque no usa índices", "Porque evita que la base de datos escanee y descarte todas las filas previas al offset", "Porque devuelve menos columnas", "Porque desactiva transacciones"],
+    "correctIndex": 1,
+    "explanation": "OFFSET obliga al motor a contar y descartar N filas; un cursor indexado (WHERE id > last_id) va directo al punto."
+  },
+  {
+    "id": "backend-009",
+    "question": "¿Qué técnica de control de concurrencia en bases de datos usa una columna de versión (version/timestamp) en lugar de bloquear filas durante la lectura?",
+    "options": ["Bloqueo pesimista (SELECT FOR UPDATE)", "Bloqueo optimista (Optimistic Locking)", "Two-Phase Locking", "Table Lock"],
+    "correctIndex": 1,
+    "explanation": "El bloqueo optimista verifica al hacer UPDATE que la versión no haya cambiado desde la lectura (WHERE id = ? AND version = ?)."
+  },
+  {
+    "id": "backend-010",
+    "question": "¿Qué establece el Teorema CAP para sistemas distribuidos ante una partición de red (P)?",
+    "options": ["Se puede garantizar Consistencia, Disponibilidad y Tolerancia a Particiones a la vez", "Debe elegirse entre Consistencia (CP) o Disponibilidad (AP)", "Solo aplica a bases de datos SQL", "Elimina la necesidad de replicación"],
+    "correctIndex": 1,
+    "explanation": "Ante una partición de red inevitable, un sistema distribuido debe priorizar consistencia lineal (CP) o disponibilidad (AP)."
+  },
+  {
+    "id": "backend-011",
+    "question": "¿Qué algoritmo de Rate Limiting permite ráfagas controladas de tráfico mientras mantiene una tasa promedio constante de relleno de fichas?",
+    "options": ["Fixed Window Counter", "Token Bucket", "Round Robin", "Least Connections"],
+    "correctIndex": 1,
+    "explanation": "Token Bucket añade tokens a ritmo constante hasta una capacidad máxima, permitiendo absorber picos breves."
+  },
+  {
+    "id": "backend-012",
+    "question": "¿Por qué se añade 'Jitter' (variación aleatoria) al Exponential Backoff en los reintentos de red?",
+    "options": ["Para cifrar el payload", "Para evitar que miles de clientes reintenten exactamente al mismo segundo (Thundering Herd)", "Para reducir el tamaño del paquete TCP", "Para saltar el DNS"],
+    "correctIndex": 1,
+    "explanation": "El jitter desincroniza los reintentos simultáneos evitando oleadas sincronizadas que tumben un servicio en recuperación."
+  },
+  {
+    "id": "backend-013",
+    "question": "¿Cuáles son los tres pilares fundamentales de la observabilidad moderna en microservicios?",
+    "options": ["CPU, RAM y Disco", "Logs, Métricas y Trazas (Traces)", "Unit Tests, E2E Tests y Linting", "Firewalls, VPN y WAF"],
+    "correctIndex": 1,
+    "explanation": "Logs (eventos discretos), Métricas (agregaciones numéricas en el tiempo) y Trazas (recorrido distribuido de peticiones) conforman la observabilidad."
+  },
+  {
+    "id": "backend-014",
+    "question": "¿Qué cabecera estándar del W3C propaga el contexto de trazabilidad distribuida (traceId y spanId) entre servicios HTTP y colas?",
+    "options": ["X-Forwarded-For", "traceparent", "Authorization", "ETag"],
+    "correctIndex": 1,
+    "explanation": "La cabecera W3C Trace Context 'traceparent' estandariza la propagación de trazas entre servicios OpenTelemetry."
+  },
+  {
+    "id": "backend-015",
+    "question": "¿Cuál es la estructura de un JSON Web Token (JWT) estándar?",
+    "options": ["Usuario.Contraseña.Fecha", "Header.Payload.Signature", "Token.Secret.Salt", "Issuer.Audience.Scope"],
+    "correctIndex": 1,
+    "explanation": "Un JWT consta de tres partes codificadas en Base64URL separadas por puntos: Header, Payload y Signature."
+  },
+  {
+    "id": "backend-016",
+    "question": "¿Por qué NO se debe almacenar información confidencial sin cifrar dentro del Payload de un JWT firmado?",
+    "options": ["Porque el JWT expira en 1 segundo", "Porque el Payload solo está codificado en Base64URL y cualquiera puede decodificarlo", "Porque rompe la firma HMAC", "Porque excede el límite HTTP"],
+    "correctIndex": 1,
+    "explanation": "La firma de un JWT garantiza integridad (que no fue alterado), pero no confidencialidad; el payload es legible en texto claro."
+  },
+  {
+    "id": "backend-017",
+    "question": "¿Qué estrategia de despliegue en Kubernetes/cloud mantiene dos entornos idénticos (activo e inactivo) y cambia todo el tráfico de golpe al validar la nueva versión?",
+    "options": ["Canary Deployment", "Blue-Green Deployment", "Rolling Update", "Recreate"],
+    "correctIndex": 1,
+    "explanation": "Blue-Green permite cambiar el enrutador instantáneamente hacia el entorno Green nuevo y volver a Blue en segundos si hay fallos."
+  },
+  {
+    "id": "backend-018",
+    "question": "¿Qué estrategia de despliegue libera una nueva versión inicialmente solo al 5% de los usuarios antes de extenderla al 100%?",
+    "options": ["Blue-Green", "Canary Deployment", "Shadow Deployment", "Big Bang"],
+    "correctIndex": 1,
+    "explanation": "Canary Deployment reduce el radio de impacto validando métricas reales con un subconjunto pequeño de tráfico."
+  },
+  {
+    "id": "backend-019",
+    "question": "¿Para qué sirve la cabecera HTTP ETag en APIs REST?",
+    "options": ["Autenticar microservicios", "Validar caché condicional y control de concurrencia optimista mediante huella de versión del recurso", "Comprimir imágenes", "Definir políticas CORS"],
+    "correctIndex": 1,
+    "explanation": "ETag identifica una versión específica de un recurso para responder 304 Not Modified o validar If-Match en actualizaciones."
+  },
+  {
+    "id": "backend-020",
+    "question": "¿Qué diferencia hay entre una sonda Liveness Probe y una Readiness Probe en Kubernetes?",
+    "options": ["Liveness reinicia el contenedor si está bloqueado; Readiness decide si el pod está listo para recibir tráfico del Service", "Readiness reinicia el nodo completo", "Son exactamente iguales", "Liveness solo verifica la base de datos externa"],
+    "correctIndex": 1,
+    "explanation": "Si falla Liveness, kubelet reinicia el contenedor; si falla Readiness, Kubernetes lo saca temporalmente del balanceo sin matarlo."
+  },
+  {
+    "id": "backend-021",
+    "question": "¿Qué tipo de índice en bases de datos relacionales (como PostgreSQL o SQL Server) es ideal para búsquedas por rango (<, >, BETWEEN) e igualdad?",
+    "options": ["Hash Index", "B-Tree Index", "GIN Index", "BRIN Index"],
+    "correctIndex": 1,
+    "explanation": "Los índices B-Tree mantienen claves ordenadas permitiendo búsquedas logarítmicas tanto exactas como por rangos."
+  },
+  {
+    "id": "backend-022",
+    "question": "¿Qué significa tener un 'Índice Cubriente' (Covering Index) en SQL?",
+    "options": ["Un índice que abarca todas las tablas de la base de datos", "Un índice que contiene todas las columnas requeridas por la consulta evitando leer la tabla principal", "Un índice de texto completo", "Un índice sin clave primaria"],
+    "correctIndex": 1,
+    "explanation": "Un Covering Index permite al motor resolver la consulta mediante un Index-Only Scan sin ir a las páginas de datos."
+  },
+  {
+    "id": "backend-023",
+    "question": "¿Qué ventaja aporta el protocolo gRPC frente a REST sobre JSON en comunicación interna entre microservicios?",
+    "options": ["Es legible directamente por humanos sin herramientas", "Usa HTTP/2 y serialización binaria con Protocol Buffers, logrando menor latencia y contratos fuertemente tipados", "Funciona sin esquema previo", "No requiere TLS"],
+    "correctIndex": 1,
+    "explanation": "gRPC aprovecha multiplexación en HTTP/2 y payloads binarios compactos (Protobuf) con generación de código tipado."
+  },
+  {
+    "id": "backend-024",
+    "question": "¿Qué ataque web ocurre cuando un sitio malicioso engaña al navegador de un usuario autenticado para enviar una petición no deseada usando sus cookies de sesión?",
+    "options": ["SQL Injection", "CSRF (Cross-Site Request Forgery)", "XSS", "SSRF"],
+    "correctIndex": 1,
+    "explanation": "CSRF explota el envío automático de cookies por el navegador; se mitiga con SameSite cookies y tokens anti-CSRF."
+  },
+  {
+    "id": "backend-025",
+    "question": "¿Qué vulnerabilidad permite a un atacante hacer que el servidor backend realice peticiones HTTP hacia recursos internos (como metadatos cloud 169.254.169.254)?",
+    "options": ["CORS", "SSRF (Server-Side Request Forgery)", "CSRF", "Clickjacking"],
+    "correctIndex": 1,
+    "explanation": "SSRF ocurre cuando el servidor obtiene URLs proporcionadas por el usuario sin validar dominios o rangos IP privados."
+  },
+  {
+    "id": "backend-026",
+    "question": "¿Por qué se debe usar bcrypt o Argon2id en lugar de SHA-256 rápido para almacenar contraseñas?",
+    "options": ["Porque SHA-256 no es determinista", "Porque bcrypt y Argon2id son intencionalmente lentos, incluyen salt y resisten ataques de fuerza bruta por GPU", "Porque ocupan menos bytes", "Porque permiten descifrar la contraseña original"],
+    "correctIndex": 1,
+    "explanation": "Los algoritmos adaptativos con factor de costo (work factor) y memoria frenan drásticamente el crackeo paralelo."
+  },
+  {
+    "id": "backend-027",
+    "question": "¿Qué ocurre en un sistema con 'Consistencia Eventual'?",
+    "options": ["Los datos nunca se sincronizan", "Si no hay nuevas escrituras, todas las réplicas convergerán eventualmente al mismo valor", "Todas las lecturas devuelven siempre el último dato escrito al instante", "Solo funciona con un único servidor"],
+    "correctIndex": 1,
+    "explanation": "La consistencia eventual prioriza disponibilidad y baja latencia aceptando un breve desfase de replicación."
+  },
+  {
+    "id": "backend-028",
+    "question": "¿Qué técnica de particionamiento horizontal divide una tabla gigante en múltiples bases de datos independientes según una clave (ej. tenant_id)?",
+    "options": ["Replicación Maestro-Esclavo", "Sharding", "Particionamiento vertical", "Normalización 3NF"],
+    "correctIndex": 1,
+    "explanation": "El Sharding distribuye subconjuntos de filas entre distintos nodos/instancias para escalar escrituras y almacenamiento."
+  },
+  {
+    "id": "backend-029",
+    "question": "¿Qué diferencia clave existe entre un Reverse Proxy (como Nginx) y un Forward Proxy?",
+    "options": ["El Reverse Proxy protege y balancea servidores backend frente a clientes externos; el Forward Proxy actúa en nombre de clientes salientes", "El Forward Proxy solo usa UDP", "No hay diferencia", "El Reverse Proxy solo sirve archivos estáticos"],
+    "correctIndex": 0,
+    "explanation": "Un Reverse Proxy recibe peticiones de Internet y las distribuye hacia servidores internos ocultando su topología."
+  },
+  {
+    "id": "backend-030",
+    "question": "¿Qué estructura probabilística en Redis permite comprobar rápidamente si un elemento definitivamente NO está en un conjunto usando muy poca memoria?",
+    "options": ["Sorted Set", "Bloom Filter", "HyperLogLog", "Stream"],
+    "correctIndex": 1,
+    "explanation": "Un Bloom Filter puede dar falsos positivos pero nunca falsos negativos, ideal para evitar consultas inexistentes a DB."
+  },
+  {
+    "id": "nodejs-031",
+    "question": "¿Qué método de JSON.stringify() permite filtrar o transformar valores durante la serialización?",
+    "options": ["reviver", "replacer", "serializer", "filterFn"],
+    "correctIndex": 1,
+    "explanation": "El segundo parámetro de JSON.stringify(value, replacer, space) permite omitir campos sensibles como contraseñas."
+  },
+  {
+    "id": "nodejs-032",
+    "question": "¿Qué ocurre si bloqueas el Event Loop de Node.js durante 5 segundos con un bucle síncrono pesado?",
+    "options": ["Node crea otro hilo HTTP automáticamente", "Ninguna otra petición HTTP, timer o callback puede procesarse en ese proceso hasta que termine el bucle", "V8 cancela el bucle a los 2 segundos", "Solo afecta a las consultas SQL"],
+    "correctIndex": 1,
+    "explanation": "Al ejecutarse JavaScript en un único hilo principal, cualquier tarea CPU-bound síncrona congela todo el proceso."
+  },
+  {
+    "id": "nodejs-033",
+    "question": "¿Qué diferencia hay entre globalThis y global en Node.js?",
+    "options": ["globalThis funciona de forma estándar tanto en Node.js como en navegadores y Web Workers", "globalThis es solo de lectura", "global fue eliminado en Node 18", "No existe globalThis en Node"],
+    "correctIndex": 0,
+    "explanation": "globalThis proporciona una referencia estándar multiplataforma al objeto global."
+  },
+  {
+    "id": "nodejs-034",
+    "question": "¿Qué método de EventEmitter registra un listener que se ejecuta una sola vez y luego se elimina automáticamente?",
+    "options": ["emitter.on()", "emitter.once()", "emitter.single()", "emitter.first()"],
+    "correctIndex": 1,
+    "explanation": "emitter.once(event, listener) invoca el callback la primera vez que se emite el evento y lo desuscribe."
+  },
+  {
+    "id": "nodejs-035",
+    "question": "¿Para qué se utiliza el módulo nativo 'node:test' introducido en versiones recientes de Node.js?",
+    "options": ["Medir consumo eléctrico", "Escribir y ejecutar pruebas unitarias sin depender de frameworks externos", "Validar esquemas OpenAPI", "Simular redes 5G"],
+    "correctIndex": 1,
+    "explanation": "node:test incluye un test runner nativo con describe, it, mock y aserciones integradas."
+  },
+  {
+    "id": "nestjs-031",
+    "question": "¿Qué ocurre cuando lanzas una excepción estándar de JavaScript (throw new Error()) no capturada dentro de un servicio en NestJS?",
+    "options": ["NestJS devuelve 400 Bad Request", "El filtro global por defecto devuelve 500 Internal Server Error", "El servidor se reinicia", "Devuelve 200 con cuerpo vacío"],
+    "correctIndex": 1,
+    "explanation": "Cualquier error que no herede de HttpException es capturado por BaseExceptionFilter como 500 Internal Server Error."
+  },
+  {
+    "id": "nestjs-032",
+    "question": "¿Qué decorador de NestJS permite inyectar una dependencia sin lanzar error si no está registrada en el módulo?",
+    "options": ["@Nullable()", "@Optional()", "@Fallback()", "@Lazy()"],
+    "correctIndex": 1,
+    "explanation": "@Optional() indica al contenedor DI que asigne undefined si el provider no existe."
+  },
+  {
+    "id": "nestjs-033",
+    "question": "¿Cómo se aplica un Guard únicamente a un endpoint específico dentro de un controlador NestJS?",
+    "options": ["app.useGlobalGuards()", "@UseGuards(AuthGuard) sobre el método del controlador", "@Guard() en el módulo", "Dentro del DTO"],
+    "correctIndex": 1,
+    "explanation": "@UseGuards() puede aplicarse a nivel de método o de clase controladora."
+  },
+  {
+    "id": "nestjs-034",
+    "question": "¿Qué hace la opción 'transform: true' en el ValidationPipe de NestJS?",
+    "options": ["Encripta los campos string", "Convierte automáticamente los payloads planos a instancias de la clase DTO y castea tipos primitivos como params numéricos", "Traduce mensajes de error a español", "Elimina propiedades nulas"],
+    "correctIndex": 1,
+    "explanation": "transform: true usa class-transformer para instanciar el DTO y convertir tipos según TypeScript."
+  },
+  {
+    "id": "nestjs-035",
+    "question": "¿Qué ventaja ofrece LazyModuleLoader en NestJS?",
+    "options": ["Carga módulos bajo demanda en tiempo de ejecución para reducir el tiempo de arranque en entornos serverless", "Compila TypeScript más rápido", "Cachea respuestas HTTP", "Ejecuta tareas cron"],
+    "correctIndex": 0,
+    "explanation": "LazyModuleLoader permite diferir la carga de módulos pesados hasta que realmente se necesiten."
+  },
+  {
+    "id": "aws-031",
+    "question": "¿Qué servicio de AWS permite ejecutar consultas SQL estándar directamente sobre archivos almacenados en Amazon S3 sin cargarlos a una base de datos?",
+    "options": ["Amazon Redshift", "Amazon Athena", "Amazon EMR", "AWS Lake Formation"],
+    "correctIndex": 1,
+    "explanation": "Amazon Athena es un servicio de consultas interactivas serverless basado en Presto/Trino sobre datos en S3."
+  },
+  {
+    "id": "aws-032",
+    "question": "¿Qué característica de Amazon DynamoDB permite escalar lecturas de índices secundarios o mejorar consultas por atributos distintos a la clave primaria?",
+    "options": ["Global Secondary Index (GSI)", "DynamoDB Streams", "TTL", "Auto Scaling"],
+    "correctIndex": 0,
+    "explanation": "Un Global Secondary Index permite consultar datos usando una clave de partición y ordenación diferente a la tabla base."
+  },
+  {
+    "id": "aws-033",
+    "question": "¿Qué servicio de AWS captura cambios a nivel de ítem (inserciones, actualizaciones, borrados) en DynamoDB en tiempo real para disparar Lambdas?",
+    "options": ["DynamoDB Accelerator (DAX)", "DynamoDB Streams", "AWS Glue", "Amazon Kinesis Firehose"],
+    "correctIndex": 1,
+    "explanation": "DynamoDB Streams mantiene un flujo ordenado de eventos de modificación durante 24 horas."
+  },
+  {
+    "id": "aws-034",
+    "question": "¿Qué servicio de AWS gestiona certificados SSL/TLS gratuitos para usar con CloudFront, ALB y API Gateway?",
+    "options": ["AWS KMS", "AWS Certificate Manager (ACM)", "AWS Secrets Manager", "AWS IAM"],
+    "correctIndex": 1,
+    "explanation": "AWS Certificate Manager aprovisiona y renueva automáticamente certificados TLS públicos y privados."
+  },
+  {
+    "id": "aws-035",
+    "question": "¿Qué servicio de AWS ofrece protección administrada contra ataques DDoS en capas de red y transporte?",
+    "options": ["AWS Shield", "AWS GuardDuty", "AWS Inspector", "AWS Macie"],
+    "correctIndex": 0,
+    "explanation": "AWS Shield Standard viene activo sin costo para mitigar ataques DDoS comunes en AWS."
+  },
+  {
+    "id": "azure-026",
+    "question": "¿Qué servicio de Azure proporciona una CDN global y enrutamiento inteligente en el borde con WAF integrado?",
+    "options": ["Azure Traffic Manager", "Azure Front Door", "Azure ExpressRoute", "Azure Virtual WAN"],
+    "correctIndex": 1,
+    "explanation": "Azure Front Door opera en Capa 7 en el borde global de Microsoft con aceleración de sitios, SSL offload y WAF."
+  },
+  {
+    "id": "azure-027",
+    "question": "¿Qué diferencia existe entre Azure Traffic Manager y Azure Front Door?",
+    "options": ["Traffic Manager enruta a nivel DNS y Front Door actúa como proxy inverso HTTP/HTTPS en Capa 7", "Traffic Manager tiene WAF integrado", "Front Door solo funciona dentro de una VNet", "Son el mismo servicio"],
+    "correctIndex": 0,
+    "explanation": "Traffic Manager resuelve consultas DNS hacia endpoints globales; Front Door termina conexiones HTTP/HTTPS en el borde."
+  },
+  {
+    "id": "azure-028",
+    "question": "¿Qué servicio de Azure permite ejecutar trabajos de procesamiento por lotes paralelos a gran escala en múltiples máquinas virtuales?",
+    "options": ["Azure Functions", "Azure Batch", "Azure Logic Apps", "Azure Static Web Apps"],
+    "correctIndex": 1,
+    "explanation": "Azure Batch programa y ejecuta tareas de computación paralela de alto rendimiento administrando el pool de nodos."
+  },
+  {
+    "id": "azure-029",
+    "question": "¿Qué mecanismo de Azure Service Bus permite agrupar mensajes relacionados para procesarlos en estricto orden FIFO por un único consumidor a la vez?",
+    "options": ["Dead-Letter Subqueue", "Message Sessions", "Auto-Forwarding", "Scheduled Messages"],
+    "correctIndex": 1,
+    "explanation": "Las sesiones de Service Bus garantizan procesamiento ordenado exclusivo mediante un SessionId."
+  },
+  {
+    "id": "azure-030",
+    "question": "¿Qué lenguaje declarativo nativo de Azure se utiliza para definir Infraestructura como Código (IaC) de forma más limpia que las plantillas ARM JSON?",
+    "options": ["Bicep", "Terraform", "Pulumi", "Ansible"],
+    "correctIndex": 0,
+    "explanation": "Azure Bicep es un DSL nativo de Microsoft que transpila directamente a plantillas ARM."
+  },
+  {
+    "id": "patterns-031",
+    "question": "¿Qué patrón de comportamiento reduce el acoplamiento caótico entre muchos objetos haciendo que se comuniquen a través de un objeto central?",
+    "options": ["Observer", "Mediator", "Visitor", "Bridge"],
+    "correctIndex": 1,
+    "explanation": "Mediator centraliza la comunicación compleja entre componentes para que no se referencien directamente entre sí."
+  },
+  {
+    "id": "patterns-032",
+    "question": "¿Qué patrón de comportamiento permite guardar y restaurar el estado interno previo de un objeto sin violar su encapsulamiento?",
+    "options": ["Prototype", "Memento", "Command", "State"],
+    "correctIndex": 1,
+    "explanation": "Memento captura una instantánea del estado de un objeto para implementar funcionalidades de deshacer/historial."
+  },
+  {
+    "id": "patterns-033",
+    "question": "¿Qué patrón estructural permite tratar objetos individuales y composiciones jerárquicas de objetos de manera uniforme (árboles)?",
+    "options": ["Composite", "Bridge", "Adapter", "Facade"],
+    "correctIndex": 0,
+    "explanation": "Composite organiza objetos en estructuras de árbol (hojas y contenedores) bajo una interfaz común."
+  },
+  {
+    "id": "patterns-034",
+    "question": "¿Qué patrón de arquitectura persiste cada cambio en el estado de la aplicación como una secuencia inmutable de eventos en lugar de solo el estado actual?",
+    "options": ["CQRS", "Event Sourcing", "Active Record", "Service Locator"],
+    "correctIndex": 1,
+    "explanation": "Event Sourcing reconstruye el estado actual reproduciendo el historial completo de eventos ocurridos."
+  },
+  {
+    "id": "patterns-035",
+    "question": "¿Qué antipatrón ocurre cuando un componente solicita sus dependencias a un registro global estático en lugar de recibirlas por inyección?",
+    "options": ["Dependency Injection", "Service Locator", "Factory Method", "Abstract Factory"],
+    "correctIndex": 1,
+    "explanation": "Service Locator oculta las dependencias reales de una clase y dificulta las pruebas unitarias."
+  },
+  {
+    "id": "backend-031",
+    "question": "¿Qué técnica permite a un cliente mantener una conexión HTTP unidireccional abierta para recibir actualizaciones en tiempo real desde el servidor?",
+    "options": ["Short Polling", "Server-Sent Events (SSE)", "GraphQL Mutations", "HEAD Requests"],
+    "correctIndex": 1,
+    "explanation": "SSE envía eventos de texto en streaming sobre HTTP estándar (text/event-stream) del servidor al cliente."
+  },
+  {
+    "id": "backend-032",
+    "question": "¿Qué diferencia principal existe entre WebSockets y Server-Sent Events (SSE)?",
+    "options": ["SSE es bidireccional y WebSockets solo servidor-cliente", "WebSockets es bidireccional (full-duplex) sobre TCP; SSE es unidireccional (servidor a cliente) sobre HTTP", "WebSockets no soporta JSON", "SSE requiere UDP"],
+    "correctIndex": 1,
+    "explanation": "WebSockets permite comunicación simultánea en ambos sentidos; SSE es más ligero cuando solo el servidor empuja datos."
+  },
+  {
+    "id": "backend-033",
+    "question": "¿Qué fenómeno ocurre en bases de datos concurrentes cuando dos transacciones esperan indefinidamente a que la otra libere un bloqueo?",
+    "options": ["Dirty Read", "Deadlock", "Phantom Read", "Cache Thrashing"],
+    "correctIndex": 1,
+    "explanation": "Un Deadlock es un bloqueo mutuo circular que el motor resuelve abortando una de las transacciones víctimas."
+  },
+  {
+    "id": "backend-034",
+    "question": "¿Qué cabecera HTTP controla qué orígenes externos tienen permitido leer respuestas desde un navegador web?",
+    "options": ["Content-Security-Policy", "Access-Control-Allow-Origin (CORS)", "Strict-Transport-Security", "X-Frame-Options"],
+    "correctIndex": 1,
+    "explanation": "CORS (Cross-Origin Resource Sharing) indica al navegador si un dominio distinto puede acceder al recurso."
+  },
+  {
+    "id": "backend-035",
+    "question": "¿Qué tipo de petición HTTP envía automáticamente el navegador antes de una solicitud compleja (ej. con cabecera Authorization o Content-Type application/json) en CORS?",
+    "options": ["HEAD", "OPTIONS (Preflight)", "TRACE", "CONNECT"],
+    "correctIndex": 1,
+    "explanation": "La petición Preflight OPTIONS consulta al servidor los métodos y cabeceras permitidos antes de enviar la petición real."
+  },
+  {
+    "id": "nodejs-036",
+    "question": "¿Qué método de URLSearchParams permite construir o manipular de forma segura parámetros de consulta en Node.js?",
+    "options": ["querystring.escape()", "new URLSearchParams()", "path.format()", "http.parse()"],
+    "correctIndex": 1,
+    "explanation": "URLSearchParams forma parte de la API WHATWG URL estándar en Node.js para codificar y leer query strings."
+  },
+  {
+    "id": "nodejs-037",
+    "question": "¿Qué ocurre cuando un stream Readable en Node.js opera en modo 'flowing' frente a 'paused'?",
+    "options": ["En modo flowing los datos se leen automáticamente y se emiten mediante el evento 'data'", "En modo flowing no se pueden adjuntar listeners", "En modo paused el stream se destruye", "Ambos son iguales"],
+    "correctIndex": 0,
+    "explanation": "Al escuchar el evento 'data' o llamar a stream.resume(), el stream entra en modo flowing entregando chunks continuamente."
+  },
+  {
+    "id": "nodejs-038",
+    "question": "¿Qué herramienta integrada en Node.js permite tomar volcados de memoria (Heap Snapshots) para diagnosticar memory leaks?",
+    "options": ["node:v8 (v8.writeHeapSnapshot())", "node:os", "node:dns", "node:readline"],
+    "correctIndex": 0,
+    "explanation": "El módulo v8 permite generar archivos .heapsnapshot analizables en Chrome DevTools."
+  },
+  {
+    "id": "nestjs-036",
+    "question": "¿Qué paquete oficial de NestJS se utiliza para programar tareas recurrentes (Cron Jobs, Intervals, Timeouts)?",
+    "options": ["@nestjs/bull", "@nestjs/schedule", "@nestjs/tasks", "@nestjs/cron"],
+    "correctIndex": 1,
+    "explanation": "@nestjs/schedule provee los decoradores @Cron(), @Interval() y @Timeout()."
+  },
+  {
+    "id": "nestjs-037",
+    "question": "¿Cómo se accede al nombre de la ruta o clase controladora dentro de un Interceptor o Guard?",
+    "options": ["context.getHandler() y context.getClass()", "request.controllerName", "this.reflector.getRoute()", "moduleRef.get()"],
+    "correctIndex": 0,
+    "explanation": "ExecutionContext expone getHandler() (referencia al método) y getClass() (referencia al controlador)."
+  },
+  {
+    "id": "nestjs-038",
+    "question": "¿Qué hace el decorador @Version('1') en NestJS cuando el versionado URI está activado?",
+    "options": ["Limita la API a 1 petición por segundo", "Prefija la ruta del controlador o endpoint con /v1/", "Marca el endpoint como obsoleto", "Valida que el parámetro sea 1"],
+    "correctIndex": 1,
+    "explanation": "El versionado nativo de NestJS enruta automáticamente peticiones según el número de versión configurado."
+  },
+  {
+    "id": "aws-036",
+    "question": "¿Qué servicio de AWS permite conectar de forma privada una VPC con servicios de AWS o servicios alojados por terceros sin pasar por Internet?",
+    "options": ["AWS Direct Connect", "AWS PrivateLink (VPC Interface Endpoint)", "Internet Gateway", "AWS VPN"],
+    "correctIndex": 1,
+    "explanation": "AWS PrivateLink mantiene todo el tráfico dentro de la red troncal privada de AWS mediante IPs privadas."
+  },
+  {
+    "id": "aws-037",
+    "question": "¿Qué característica de Amazon S3 evita que un objeto sea eliminado o sobrescrito durante un período fijo de retención (WORM)?",
+    "options": ["S3 Versioning", "S3 Object Lock", "S3 Replication", "S3 Transfer Acceleration"],
+    "correctIndex": 1,
+    "explanation": "S3 Object Lock implementa el modelo Write-Once-Read-Many para cumplimiento normativo y protección contra ransomware."
+  },
+  {
+    "id": "azure-031",
+    "question": "¿Qué servicio de Azure SQL permite compartir un pool de recursos de cómputo (eDTUs o vCores) entre múltiples bases de datos con picos de uso impredecibles?",
+    "options": ["Azure SQL Managed Instance", "Azure SQL Elastic Pool", "Azure Synapse Analytics", "Azure Cosmos DB"],
+    "correctIndex": 1,
+    "explanation": "Los Elastic Pools optimizan costos permitiendo que varias bases de datos compartan capacidad bajo demanda."
+  },
+  {
+    "id": "azure-032",
+    "question": "¿Qué componente de Azure API Management permite transformar el cuerpo JSON, validar tokens JWT o aplicar límites de llamadas sin tocar el backend?",
+    "options": ["APIM Policies (inbound / outbound)", "APIM Products", "APIM Developer Portal", "APIM Named Values"],
+    "correctIndex": 0,
+    "explanation": "Las políticas XML de APIM ejecutan transformaciones, caché, autenticación y rate limiting en el gateway."
+  },
+  {
+    "id": "patterns-036",
+    "question": "¿Qué patrón de comportamiento separa un algoritmo de la estructura de objetos sobre la que opera permitiendo añadir nuevas operaciones sin modificar las clases?",
+    "options": ["Visitor", "Iterator", "Template Method", "Command"],
+    "correctIndex": 0,
+    "explanation": "Visitor utiliza double dispatch para ejecutar operaciones externas sobre jerarquías de clases estables."
+  },
+  {
+    "id": "patterns-037",
+    "question": "¿Qué patrón de comportamiento define el esqueleto de un algoritmo en una clase base dejando que las subclases sobrescriban pasos específicos?",
+    "options": ["Strategy", "Template Method", "Builder", "Prototype"],
+    "correctIndex": 1,
+    "explanation": "Template Method fija la secuencia general del algoritmo en la superclase y delega pasos variables a subclases."
+  },
+  {
+    "id": "backend-036",
+    "question": "¿Qué significa 'Graceful Degradation' en arquitectura de software?",
+    "options": ["Apagar el servidor lentamente", "Mantener funcionalidades esenciales operando de forma reducida cuando un componente no crítico falla", "Reducir la calidad de imagen al comprimir", "Eliminar registros antiguos"],
+    "correctIndex": 1,
+    "explanation": "Graceful degradation evita caídas totales sirviendo respuestas de respaldo o desactivando funciones secundarias ante fallos parciales."
+  },
+  {
+    "id": "backend-037",
+    "question": "¿Qué diferencia existe entre Escalamiento Vertical (Scale Up) y Escalamiento Horizontal (Scale Out)?",
+    "options": ["Scale Out añade más instancias/nodos y Scale Up aumenta CPU/RAM de un mismo servidor", "Scale Up añade más contenedores", "Scale Out no requiere balanceador de carga", "Son sinónimos"],
+    "correctIndex": 0,
+    "explanation": "El escalamiento horizontal distribuye carga entre múltiples instancias sin estado, eliminando límites físicos de una sola máquina."
+  },
+  {
+    "id": "backend-038",
+    "question": "¿Por qué los servicios backend deben diseñarse 'Stateless' (sin estado en memoria local) para escalar horizontalmente?",
+    "options": ["Para consumir más memoria RAM", "Para que cualquier instancia pueda atender cualquier petición sin depender de sesiones guardadas en un nodo específico", "Para evitar usar bases de datos", "Para desactivar HTTPS"],
+    "correctIndex": 1,
+    "explanation": "Al externalizar el estado en Redis o bases de datos, el balanceador puede enrutar libremente y destruir/crear nodos sin perder sesiones."
+  },
+  {
+    "id": "backend-039",
+    "question": "¿Qué es un 'Split-Brain' en sistemas distribuidos o clústeres de bases de datos?",
+    "options": ["Un fallo de disco SSD", "Una partición de red donde dos nodos creen simultáneamente ser el líder primario aceptando escrituras conflictivas", "Una consulta SQL dividida en dos hilos", "Un error de compilación"],
+    "correctIndex": 1,
+    "explanation": "Split-Brain provoca inconsistencia grave de datos y se previene mediante quórum (mayoría de votos) o mecanismos de fencing."
+  },
+  {
+    "id": "backend-040",
+    "question": "¿Qué métrica de latencia (Percentil 99 o p99) representa mejor la experiencia real de los usuarios más afectados que el promedio?",
+    "options": ["El tiempo de respuesta más rápido", "El umbral debajo del cual se responden el 99% de las peticiones (revelando colas largas en el 1% peor)", "La media aritmética simple", "El número total de peticiones por segundo"],
+    "correctIndex": 1,
+    "explanation": "El promedio oculta picos severos de latencia; p99 muestra cuánto tardan las peticiones en el peor 1% de casos."
+  }
+]
